@@ -40,7 +40,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
                         stone.clone().apply { this.amount = minOf(a = remaining, b = stone.maxStackSize) }
                     }
                 )
-                .forceTelekinesis()
+                .giveDirectly()
                 .push()
         }
     }
