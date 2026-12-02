@@ -21,7 +21,7 @@ internal fun CommandBuilder<CommandSender>.openCommand() = subcommand(
             invalidKey = "invalid-player"
         ) { Bukkit.getPlayer(it) }
 
-        player.runOwned {
+        player.runOwned(plugin) {
             PlayableSound.create(plugin.configYml.getSubsection("gui.open-sound"))?.playTo(player)
             ReforgeGUI.open(player)
         }

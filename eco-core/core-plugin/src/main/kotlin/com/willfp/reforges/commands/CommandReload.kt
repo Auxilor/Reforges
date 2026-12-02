@@ -16,7 +16,7 @@ internal fun CommandBuilder<CommandSender>.reloadCommand() = subcommand(
     permission = "reforges.command.reload"
 ) {
     executes {
-        Bukkit.getServer().runGlobal {
+        Bukkit.getServer().runGlobal(plugin) {
             sender.sendMessage(
                 plugin.langYml.getMessage("reloaded", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
                     .replace(oldValue = "%time%", newValue = plugin.reloadWithTime().toNiceString())

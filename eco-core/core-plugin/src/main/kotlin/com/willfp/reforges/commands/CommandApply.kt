@@ -36,7 +36,7 @@ internal fun CommandBuilder<CommandSender>.applyCommand() = subcommand(
                 missingKey = "needs-player",
                 invalidKey = "invalid-player"
             ) { Bukkit.getPlayer(it) }
-            player.runOwned { apply(player, reforge) }
+            player.runOwned(plugin) { apply(player, reforge) }
         }
     }
 

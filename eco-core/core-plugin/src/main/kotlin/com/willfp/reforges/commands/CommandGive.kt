@@ -31,7 +31,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         val amount = (args.getOrNull(2)?.toIntOrNull() ?: 1)
             .coerceIn(minimumValue = 1, maximumValue = stone.maxStackSize * MAX_STACKS)
 
-        receiver.runOwned {
+        receiver.runOwned(plugin) {
             reply("give-success", "reforge" to reforge.name, "recipient" to receiver.name)
 
             DropQueue(receiver)
