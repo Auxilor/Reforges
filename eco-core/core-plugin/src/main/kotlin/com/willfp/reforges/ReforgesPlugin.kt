@@ -19,7 +19,6 @@ import com.willfp.reforges.reforges.ReforgedTag
 import com.willfp.reforges.reforges.Reforges
 import com.willfp.reforges.reforges.util.ReforgeArgParser
 import com.willfp.reforges.util.AntiPlaceListener
-import com.willfp.reforges.util.DiscoverRecipeListener
 import org.bukkit.event.Listener
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
@@ -74,7 +73,6 @@ class ReforgesPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> {
         return listOf(
-            DiscoverRecipeListener,
             AntiPlaceListener,
         )
     }
