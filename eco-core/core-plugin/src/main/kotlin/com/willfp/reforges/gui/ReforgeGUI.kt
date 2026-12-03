@@ -24,6 +24,7 @@ import wiki.ecohub.modules.menus.captiveSlot
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
 import wiki.ecohub.modules.menus.getConfigItem
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -190,7 +191,7 @@ object ReforgeGUI {
             .mapNotNull { Items.lookup(it) }
             .toTypedArray()
 
-        menu = menu(plugin.configYml.getInt("gui.rows")) {
+        menu = menu(plugin.configYml.getGUIRows("gui")) {
             setTitle(plugin.langYml.getFormattedString("menu.title"))
             setMask(FillerMask(MaskItems(*maskItems), *maskPattern))
 
