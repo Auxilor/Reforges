@@ -11,12 +11,12 @@ import com.willfp.reforges.libreforge.EffectApplyReforge
 import com.willfp.reforges.libreforge.EffectRemoveReforge
 import com.willfp.reforges.libreforge.FilterReforge
 import com.willfp.reforges.libreforge.TriggerReforgeItem
-import com.willfp.reforges.reforges.PriceMultipliers
 import com.willfp.reforges.reforges.ReforgeFinder
 import com.willfp.reforges.reforges.ReforgeStoneTag
 import com.willfp.reforges.reforges.ReforgeTargets
 import com.willfp.reforges.reforges.ReforgedTag
 import com.willfp.reforges.reforges.Reforges
+import com.willfp.reforges.reforges.reforgePriceMultipliers
 import com.willfp.reforges.reforges.util.ReforgeArgParser
 import com.willfp.reforges.util.AntiPlaceListener
 import org.bukkit.event.Listener
@@ -67,7 +67,7 @@ class ReforgesPlugin : EcoPlugin() {
 
     override fun handleReload() {
         ReforgeTargets.update()
-        PriceMultipliers.update()
+        reforgePriceMultipliers.reload()
         ReforgeGUI.update()
     }
 
@@ -93,7 +93,7 @@ class ReforgesPlugin : EcoPlugin() {
     override fun getCustomCharts() = listOf(
         EcoMetricsChart.SingleLine("total_reforges") { Reforges.values().size },
         EcoMetricsChart.SingleLine("total_reforge_targets") { ReforgeTargets.values().size },
-        EcoMetricsChart.SingleLine("total_price_multipliers") { PriceMultipliers.values().size },
+        EcoMetricsChart.SingleLine("total_price_multipliers") { reforgePriceMultipliers.values().size },
         EcoMetricsChart.SimplePie("discover_recipes") {
             if (configYml.getBool("discover-recipes")) "enabled" else "disabled"
         },

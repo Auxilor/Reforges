@@ -2,10 +2,10 @@ package com.willfp.reforges.gui
 
 import com.willfp.reforges.api.applyReforge
 import com.willfp.reforges.plugin
-import com.willfp.reforges.reforges.PriceMultipliers.reforgePriceMultiplier
 import com.willfp.reforges.reforges.Reforge
 import com.willfp.reforges.reforges.ReforgeTarget
 import com.willfp.reforges.reforges.ReforgeTargets
+import com.willfp.reforges.reforges.reforgePriceMultipliers
 import com.willfp.reforges.util.ReforgeStatus
 import com.willfp.reforges.util.getRandomReforge
 import com.willfp.reforges.util.reforge
@@ -238,7 +238,7 @@ object ReforgeGUI {
 
                 status.price.setMultiplier(
                     player,
-                    status.costExponent.pow(reforges.toDouble()) * player.reforgePriceMultiplier
+                    status.costExponent.pow(reforges.toDouble()) * reforgePriceMultipliers.multiplierFor(player)
                 )
             }
 
