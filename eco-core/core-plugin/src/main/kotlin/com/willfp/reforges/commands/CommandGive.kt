@@ -4,7 +4,7 @@ import com.willfp.reforges.reforges.Reforges
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 
 private val amountCompletions = listOf("1", "2", "3", "4", "5", "10", "32", "64")
@@ -34,14 +34,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         receiver.runOwned(plugin) {
             reply("give-success", "reforge" to reforge.name, "recipient" to receiver.name)
 
-            DropQueue(receiver)
-                .addItems(
-                    (amount downTo 1 step stone.maxStackSize).map { remaining ->
-                        stone.clone().apply { this.amount = minOf(a = remaining, b = stone.maxStackSize) }
-                    }
-                )
-                .giveDirectly()
-                .push()
+            receiver.giveOrDrop(stone, amount)
         }
     }
 
