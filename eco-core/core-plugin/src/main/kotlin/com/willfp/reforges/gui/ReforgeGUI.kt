@@ -17,13 +17,13 @@ import wiki.ecohub.core.Eco
 import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.item.Items
-import wiki.ecohub.game.item.builder.modify
 import wiki.ecohub.game.item.isEmpty
 import wiki.ecohub.game.item.isEmptyStack
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.captiveSlot
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -81,19 +81,18 @@ private class ActivatorSlot(
 
         val configKey = status.configKey
 
-        Items.lookup(plugin.configYml.getString("gui.$configKey.material")).modify {
-            setDisplayName(plugin.configYml.getString("gui.$configKey.name"))
-            addLoreLines(plugin.configYml.getStrings("gui.$configKey.lore").map {
-                it.replace("%price%", price.getDisplay(player))
-                    .replace(
-                        "%stone%",
-                        reforgeStone[player]?.reforgeStone?.name ?: ""
-                    )
-                    // Legacy
-                    .replace("%cost%", price.getDisplay(player))
-                    .replace("%xpcost%", price.getDisplay(player))
-            })
-        }
+        val config = plugin.configYml.getSubsection("gui.$configKey")
+
+        config.getConfigItem(lore = config.getStrings("lore").map {
+            it.replace("%price%", price.getDisplay(player))
+                .replace(
+                    "%stone%",
+                    reforgeStone[player]?.reforgeStone?.name ?: ""
+                )
+                // Legacy
+                .replace("%cost%", price.getDisplay(player))
+                .replace("%xpcost%", price.getDisplay(player))
+        })
     }) {
         onLeftClick { event, _, menu ->
             val player = event.whoClicked as Player
