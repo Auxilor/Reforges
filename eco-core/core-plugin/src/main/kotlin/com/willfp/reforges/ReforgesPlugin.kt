@@ -1,5 +1,7 @@
 package com.willfp.reforges
 
+import com.willfp.reforges.util.reforgeStone
+import wiki.ecohub.game.block.guard.preventPlacing
 import com.willfp.reforges.commands.reforgeCommand
 import com.willfp.reforges.commands.reforgesCommand
 import com.willfp.reforges.config.TargetYml
@@ -18,8 +20,6 @@ import com.willfp.reforges.reforges.ReforgedTag
 import com.willfp.reforges.reforges.Reforges
 import com.willfp.reforges.reforges.reforgePriceMultipliers
 import com.willfp.reforges.reforges.util.ReforgeArgParser
-import com.willfp.reforges.util.AntiPlaceListener
-import org.bukkit.event.Listener
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
@@ -63,18 +63,14 @@ class ReforgesPlugin : EcoPlugin() {
         Effects.register(EffectRemoveReforge)
         Triggers.register(TriggerReforgeItem)
         Filters.register(FilterReforge)
+
+        preventPlacing { it.reforgeStone != null }
     }
 
     override fun handleReload() {
         ReforgeTargets.update()
         reforgePriceMultipliers.reload()
         ReforgeGUI.update()
-    }
-
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            AntiPlaceListener,
-        )
     }
 
     override fun loadPluginCommands(): List<EcoCommand> {
