@@ -1,13 +1,15 @@
 package com.willfp.reforges.libreforge
 
-import com.willfp.reforges.util.reforge
+import com.willfp.reforges.reforges.service.ReforgeItemStore
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectRemoveReforge : Effect<NoCompileData>("remove_reforge") {
+class EffectRemoveReforge(
+    private val itemStore: ReforgeItemStore
+) : Effect<NoCompileData>("remove_reforge") {
     override val description = "Removes any reforge from the triggering item, or the held item."
 
     override val categories = setOf("inventory")
@@ -24,9 +26,12 @@ object EffectRemoveReforge : Effect<NoCompileData>("remove_reforge") {
         val player = data.player ?: return false
         val item = data.item ?: player.inventory.itemInMainHand
 
-        if (item.type.isAir) return false
+        val removable = !item.type.isAir
 
-        item.reforge = null
-        return true
+        if (removable) {
+            itemStore.setReforge(item, null)
+        }
+
+        return removable
     }
 }

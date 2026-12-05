@@ -18,13 +18,11 @@ object FilterReforge : Filter<NoCompileData, Collection<String>>("reforge") {
         "Passes automatically when the triggering event is not a reforge event."
     )
 
-    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> {
-        return config.getStrings(key)
-    }
+    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> = config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
         val event = data.event as? ReforgeEvent ?: return true
 
-        return value.any { it.equals(event.reforge.id.key, ignoreCase = true) }
+        return value.any { it.equals(event.reforge.id, ignoreCase = true) }
     }
 }

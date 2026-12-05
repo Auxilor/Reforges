@@ -1,16 +1,14 @@
 package com.willfp.reforges.commands
 
-import com.willfp.reforges.ReforgesPlugin
-import com.willfp.reforges.gui.ReforgeGUI
+import com.willfp.reforges.reforging.ui.ReforgeMenu
 import wiki.ecohub.core.command.playerCommand
-import wiki.ecohub.game.sound.PlayableSound
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun ReforgesPlugin.reforgeCommand() = playerCommand(
+internal fun EcoPlugin.reforgeCommand(menu: ReforgeMenu) = playerCommand(
     name = "reforge",
     permission = "reforges.command.reforge"
 ) {
     executes {
-        PlayableSound.create(plugin.configYml.getSubsection("gui.open-sound"))?.playTo(sender)
-        ReforgeGUI.open(sender)
+        menu.open(sender)
     }
 }

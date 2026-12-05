@@ -1,16 +1,18 @@
 package com.willfp.reforges.commands
 
-import com.willfp.reforges.ReforgesPlugin
-import com.willfp.reforges.reforges.Reforges
 import wiki.ecohub.core.command.command
 import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun ReforgesPlugin.reforgesCommand() = command(name = "reforges", permission = "reforges.command.reforges") {
+internal fun EcoPlugin.reforgesCommand(services: CommandServices) = command(
+    name = "reforges",
+    permission = "reforges.command.reforges"
+) {
     reloadSubcommand(
         "reforges.command.reload",
-        "count" to { Reforges.values().size }
+        "count" to { services.reforges.all().size }
     )
-    giveCommand()
-    openCommand()
-    applyCommand()
+    giveCommand(services)
+    openCommand(services)
+    applyCommand(services)
 }

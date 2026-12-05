@@ -1,0 +1,41 @@
+package com.willfp.reforges.reforges.service
+
+import com.willfp.reforges.api.reforge.Reforge as ApiReforge
+import com.willfp.reforges.targets.service.Target
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.TextDecoration
+import org.bukkit.inventory.ItemStack
+import wiki.ecohub.ui.text.StringUtils
+
+/** A reforge loaded from `reforges/<id>.yml`. */
+class Reforge(
+    override val id: String,
+    override val name: String,
+    override val description: List<String>,
+    override val targets: List<Target>,
+    val stone: ReforgeStone,
+    effects: ReforgeEffects
+) : ApiReforge {
+    /** The libreforge holder giving this reforge's effects to reforged items. */
+    val holder = ReforgeHolder(this, effects)
+
+    /** The `on-reforge-effects`, run on the player each time the reforge is applied. */
+    val onReforgeEffects = effects.onReforge
+
+    /** The name and a space, shown in front of a reforged item's name. */
+    val namePrefix: Component by lazy {
+        StringUtils.toComponent("$name ").decoration(TextDecoration.ITALIC, false)
+    }
+
+    override val requiresStone: Boolean
+        get() = stone.enabled
+
+    /** If one of the reforge's targets has [item]. */
+    fun canBeAppliedTo(item: ItemStack?): Boolean = targets.any { target -> target.items.any { it.matches(item) } }
+
+    override fun equals(other: Any?): Boolean = other is Reforge && other.id == id
+
+    override fun hashCode(): Int = id.hashCode()
+
+    override fun toString(): String = "Reforge{$id}"
+}

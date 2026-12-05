@@ -1,6 +1,5 @@
 package com.willfp.reforges.commands
 
-import com.willfp.reforges.reforges.Reforges
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.itemAmountCompletions
@@ -14,7 +13,7 @@ private const val MAX_STACKS = 36
 /**
  * Gives on the receiver's region, as the console runs off it on Folia.
  */
-internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveCommand(services: CommandServices) = subcommand(
     name = "give",
     permission = "reforges.command.give"
 ) {
@@ -22,10 +21,10 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         val receiver = player(0, "needs-player")
         val key = argument(1, "needs-stone")
 
-        val reforge = Reforges.getByKey(key) ?: fail("invalid-stone")
+        val reforge = services.reforges.find(key) ?: fail("invalid-stone")
 
-        val stone = reforge.stone
-        val amount = intOrDefault(2, 1)
+        val stone = reforge.stone.itemStack
+        val amount = intOrDefault(index = 2, default = 1)
             .coerceIn(minimumValue = 1, maximumValue = stone.maxStackSize * MAX_STACKS)
 
         receiver.runOwned(plugin) {
@@ -38,7 +37,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> Reforges.values().filter { it.requiresStone }.map { it.id.key }
+            2 -> services.reforges.all().filter { it.requiresStone }.map { it.id }
             AMOUNT_ARGS -> itemAmountCompletions
             else -> emptyList()
         }

@@ -1,0 +1,54 @@
+package com.willfp.reforges.reforging.service
+
+import com.willfp.reforges.api.event.ReforgeApplyEvent
+import com.willfp.reforges.core.event.EventDispatcher
+import com.willfp.reforges.reforges.service.Reforge
+import com.willfp.reforges.reforges.service.ReforgeItemStore
+import com.willfp.reforges.reforges.service.ReforgeService
+import com.willfp.reforges.targets.service.Target
+import com.willfp.reforges.targets.service.TargetService
+import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
+import wiki.ecohub.core.price.ConfiguredPrice
+import wiki.ecohub.game.entity.toDispatcher
+import wiki.ecohub.rules.trigger.TriggerData
+
+/** Applying reforges to items, and picking random ones. */
+class ReforgingService(
+    private val reforges: ReforgeService,
+    private val targets: TargetService,
+    private val itemStore: ReforgeItemStore,
+    private val events: EventDispatcher
+) {
+    /**
+     * Applies [reforge] to [item] for [price], firing [ReforgeApplyEvent].
+     *
+     * @return False if the event was cancelled.
+     */
+    fun apply(
+        player: Player,
+        item: ItemStack,
+        reforge: Reforge,
+        price: ConfiguredPrice = ConfiguredPrice.FREE,
+        usedStone: Boolean = false
+    ): Boolean {
+        val event = ReforgeApplyEvent(player, item, reforge, price.getValue(player), usedStone)
+        val applied = (if (events.dispatch(event)) reforges.loaded(event.reforge) else null) ?: return false
+
+        price.pay(player)
+        itemStore.setReforge(item, applied)
+        itemStore.setTimesReforged(item, itemStore.timesReforged(item) + 1)
+        applied.onReforgeEffects?.trigger(player.toDispatcher(), TriggerData(player = player, item = item))
+        return true
+    }
+
+    /** A random reforge for [item] that needs no stone and is not already on it, or null for none. */
+    fun randomReforgeFor(item: ItemStack): Reforge? =
+        randomReforge(targets.targetsOf(item), listOfNotNull(itemStore.reforgeOf(item)))
+
+    /** A random reforge for one of [itemTargets] that needs no stone and is not [disallowed]. */
+    fun randomReforge(itemTargets: Collection<Target>, disallowed: Collection<Reforge>): Reforge? = reforges.all()
+        .filter { reforge -> !reforge.requiresStone && reforge.targets.any { it in itemTargets } }
+        .filterNot { it in disallowed }
+        .randomOrNull()
+}
