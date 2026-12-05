@@ -51,6 +51,9 @@ class Reforge(
 
     val requiresStone = config.getBool("stone.enabled")
 
+    fun getWeight(player: Player): Double =
+        if (config.has("weight.value")) config.getDoubleFromExpression("weight.value", player) else 1.0
+
     private val stoneTemplate: ItemStack = ItemStackBuilder(Items.lookup(config.getString("stone.item")).item).apply {
         if (config.getBool("stone.enabled")) {
             setDisplayName(config.getFormattedString("stone.name").replace("%reforge%", name))
