@@ -1,9 +1,9 @@
 package com.willfp.reforges.reforging.ui
 
+import com.willfp.reforges.api.menu.ReforgeMenusManager
 import com.willfp.reforges.reforges.service.ReforgeItemStore
 import com.willfp.reforges.reforging.integration.ReforgingSettings
 import com.willfp.reforges.reforging.model.ReforgeStatus
-import com.willfp.reforges.reforging.model.priceMultiplier
 import com.willfp.reforges.reforging.model.reforgeStatus
 import com.willfp.reforges.reforging.service.ReforgingService
 import com.willfp.reforges.targets.service.TargetService
@@ -55,12 +55,12 @@ class ReforgeMenu(
     private val targets: TargetService,
     private val reforging: ReforgingService,
     private val settings: ReforgingSettings
-) {
+) : ReforgeMenusManager {
     @Volatile
     private var menu: Menu? = null
 
     /** Opens the menu with its open sound, as `/reforge` does. */
-    fun open(player: Player) {
+    override fun openReforgeMenu(player: Player) {
         val built = menu ?: return
         settings.openSound?.playTo(player)
         built.open(player)
@@ -132,10 +132,7 @@ class ReforgeMenu(
         val status = menu.reforgeStatus[player]
         val timesReforged = captured.item[player]?.let { itemStore.timesReforged(it) } ?: 0
 
-        status.price.setMultiplier(
-            player,
-            priceMultiplier(status.costExponent, timesReforged, settings.priceMultipliers.multiplierFor(player))
-        )
+        status.price.setMultiplier(player, settings.priceMultiplier(player, status.costExponent, timesReforged))
     }
 
     private fun updateStatus(player: Player, menu: Menu, captured: CapturedItems) {

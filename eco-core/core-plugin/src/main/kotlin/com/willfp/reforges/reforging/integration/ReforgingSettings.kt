@@ -1,5 +1,7 @@
 package com.willfp.reforges.reforging.integration
 
+import com.willfp.reforges.reforging.model.priceMultiplier
+import org.bukkit.entity.Player
 import wiki.ecohub.core.Eco
 import wiki.ecohub.core.platform.PermissionMultipliers
 import wiki.ecohub.core.plugin.EcoPlugin
@@ -39,6 +41,10 @@ class ReforgingSettings(private val plugin: EcoPlugin) {
     /** `gui.cannot-afford-sound`. */
     val cannotAffordSound: AbstractPlayableSound<*>?
         get() = sound("gui.cannot-afford-sound")
+
+    /** The price multiplier for [player] on an item reforged [timesReforged] times, at [costExponent]. */
+    fun priceMultiplier(player: Player, costExponent: Double, timesReforged: Int): Double =
+        priceMultiplier(costExponent, timesReforged, priceMultipliers.multiplierFor(player))
 
     fun reload() {
         priceMultipliers.reload()

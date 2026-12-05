@@ -9,6 +9,6 @@ internal fun EcoPlugin.reforgeCommand(menu: ReforgeMenu) = playerCommand(
     permission = "reforges.command.reforge"
 ) {
     executes {
-        menu.open(sender)
+        menu.openReforgeMenu(sender)
     }
 }

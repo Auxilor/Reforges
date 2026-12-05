@@ -18,7 +18,7 @@ class LibreforgeRegistrations(
         Conditions.register(ConditionHasReforge)
         Effects.register(EffectApplyReforge(reforges, reforging))
         Effects.register(EffectApplyRandomReforge(reforging))
-        Effects.register(EffectRemoveReforge(itemStore))
+        Effects.register(EffectRemoveReforge(itemStore, reforging))
         Triggers.register(TriggerReforgeItem)
         Filters.register(FilterReforge)
     }

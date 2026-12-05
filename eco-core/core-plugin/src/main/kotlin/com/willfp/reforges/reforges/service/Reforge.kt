@@ -13,7 +13,7 @@ class Reforge(
     override val name: String,
     override val description: List<String>,
     override val targets: List<Target>,
-    val stone: ReforgeStone,
+    override val stone: ReforgeStone,
     effects: ReforgeEffects
 ) : ApiReforge {
     /** The libreforge holder giving this reforge's effects to reforged items. */

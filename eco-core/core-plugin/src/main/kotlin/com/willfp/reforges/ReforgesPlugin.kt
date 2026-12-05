@@ -20,8 +20,10 @@ import com.willfp.reforges.reforges.integration.ReforgedTag
 import com.willfp.reforges.reforges.service.Reforge
 import com.willfp.reforges.reforges.service.ReforgeCatalogueService
 import com.willfp.reforges.reforges.service.ReforgeItemStore
+import com.willfp.reforges.reforges.service.ReforgeItemsService
 import com.willfp.reforges.reforges.service.ReforgeService
 import com.willfp.reforges.reforges.ui.ReforgesDisplay
+import com.willfp.reforges.reforging.integration.ReforgingManagerService
 import com.willfp.reforges.reforging.integration.ReforgingSettings
 import com.willfp.reforges.reforging.service.ReforgingService
 import com.willfp.reforges.reforging.ui.ReforgeMenu
@@ -81,7 +83,12 @@ class ReforgesPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             ReforgesApi::class.java,
-            ReforgesServices(reforges = ReforgeCatalogueService(reforges, targets)),
+            ReforgesServices(
+                reforges = ReforgeCatalogueService(reforges, targets),
+                items = ReforgeItemsService(reforges, itemStore),
+                reforging = ReforgingManagerService(reforges, itemStore, reforging, reforgingSettings),
+                menus = menu
+            ),
             this,
             ServicePriority.Normal
         )

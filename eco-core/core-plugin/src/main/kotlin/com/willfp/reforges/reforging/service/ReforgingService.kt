@@ -1,6 +1,7 @@
 package com.willfp.reforges.reforging.service
 
 import com.willfp.reforges.api.event.ReforgeApplyEvent
+import com.willfp.reforges.api.event.ReforgeRemoveEvent
 import com.willfp.reforges.core.event.EventDispatcher
 import com.willfp.reforges.reforges.service.Reforge
 import com.willfp.reforges.reforges.service.ReforgeItemStore
@@ -40,6 +41,21 @@ class ReforgingService(
         itemStore.setTimesReforged(item, itemStore.timesReforged(item) + 1)
         applied.onReforgeEffects?.trigger(player.toDispatcher(), TriggerData(player = player, item = item))
         return true
+    }
+
+    /**
+     * Takes the reforge off [item], firing [ReforgeRemoveEvent].
+     *
+     * @return False if the item had no reforge or the event was cancelled.
+     */
+    fun remove(player: Player, item: ItemStack): Boolean {
+        val removed = itemStore.reforgeOf(item)
+            ?.takeIf { reforge -> events.dispatch(ReforgeRemoveEvent(player, item, reforge)) }
+
+        if (removed != null) {
+            itemStore.setReforge(item, null)
+        }
+        return removed != null
     }
 
     /** A random reforge for [item] that needs no stone and is not already on it, or null for none. */

@@ -1,5 +1,6 @@
 package com.willfp.reforges.reforges.service
 
+import com.willfp.reforges.api.reforge.ReforgeStone as ApiReforgeStone
 import com.willfp.reforges.core.persistence.ReforgeKeys
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.price.ConfiguredPrice
@@ -10,15 +11,15 @@ import wiki.ecohub.rules.holder.Holder
 
 /** A reforge's `stone` section: the item that applies the reforge in the menu. */
 class ReforgeStone(
-    /** `stone.enabled`. */
-    val enabled: Boolean,
-    /** `stone.name` with `%reforge%` filled in, formatted. */
-    val displayName: String,
-    /** `stone.lore`, unformatted. */
-    val lore: List<String>,
+    override val enabled: Boolean,
+    override val displayName: String,
+    override val lore: List<String>,
     private val item: ItemStack,
     val pricing: StonePricing
-) {
+) : ApiReforgeStone {
+    override val costExponent: Double
+        get() = pricing.costExponent
+
     /** A fresh copy of the stone item. */
     val itemStack: ItemStack
         get() = item.clone()

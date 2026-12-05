@@ -20,7 +20,7 @@ internal fun CommandBuilder<CommandSender>.openCommand(services: CommandServices
         ) { Bukkit.getPlayer(it) }
 
         player.runOwned(plugin) {
-            services.menu.open(player)
+            services.menu.openReforgeMenu(player)
         }
     }
 

@@ -15,4 +15,7 @@ interface Reforge {
 
     /** `stone.enabled`: the reforge is only applied with its reforge stone, never at random. */
     val requiresStone: Boolean
+
+    /** The `stone` section. */
+    val stone: ReforgeStone
 }
