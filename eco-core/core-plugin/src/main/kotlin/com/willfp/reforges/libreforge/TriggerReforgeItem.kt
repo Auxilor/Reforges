@@ -1,12 +1,12 @@
 package com.willfp.reforges.libreforge
 
-import com.willfp.libreforge.toDispatcher
-import com.willfp.libreforge.triggers.Trigger
-import com.willfp.libreforge.triggers.TriggerData
-import com.willfp.libreforge.triggers.TriggerParameter
 import com.willfp.reforges.api.event.ReforgeApplyEvent
-import com.willfp.reforges.api.extensions.round
+import com.willfp.reforges.reforging.model.roundTo
 import org.bukkit.event.EventHandler
+import wiki.ecohub.game.entity.toDispatcher
+import wiki.ecohub.rules.trigger.Trigger
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.rules.trigger.TriggerParameter
 
 object TriggerReforgeItem : Trigger("reforge_item") {
     override val description = "Fires when the player applies a reforge to an item."
@@ -40,7 +40,7 @@ object TriggerReforgeItem : Trigger("reforge_item") {
                 item = event.item,
                 location = player.location,
                 text = event.reforge.name,
-                value = event.price.getValue(player).round(2),
+                value = roundTo(event.price, decimals = 2),
                 event = event
             )
         )

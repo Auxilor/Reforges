@@ -1,19 +1,24 @@
 package com.willfp.reforges.libreforge
 
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.effects.Effect
-import com.willfp.libreforge.triggers.TriggerData
-import com.willfp.libreforge.triggers.TriggerParameter
-import com.willfp.reforges.util.reforge
+import com.willfp.reforges.reforges.service.ReforgeItemStore
+import com.willfp.reforges.reforging.service.ReforgingService
+import wiki.ecohub.config.Config
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.effect.Effect
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectRemoveReforge : Effect<NoCompileData>("remove_reforge") {
+class EffectRemoveReforge(
+    private val itemStore: ReforgeItemStore,
+    private val reforging: ReforgingService
+) : Effect<NoCompileData>("remove_reforge") {
     override val description = "Removes any reforge from the triggering item, or the held item."
 
     override val categories = setOf("inventory")
 
     override val additionalInfo = listOf(
-        "Uses the main hand when the trigger has no item. Does nothing on air."
+        "Uses the main hand when the trigger has no item. Does nothing on air.",
+        "Fires ReforgeRemoveEvent; cancelling it keeps the reforge."
     )
 
     override val parameters = setOf(
@@ -24,9 +29,17 @@ object EffectRemoveReforge : Effect<NoCompileData>("remove_reforge") {
         val player = data.player ?: return false
         val item = data.item ?: player.inventory.itemInMainHand
 
-        if (item.type.isAir) return false
-
-        item.reforge = null
-        return true
+        return when {
+            item.type.isAir -> {
+                false
+            }
+            itemStore.reforgeOf(item) == null -> {
+                itemStore.setReforge(item, null)
+                true
+            }
+            else -> {
+                reforging.remove(player, item)
+            }
+        }
     }
 }

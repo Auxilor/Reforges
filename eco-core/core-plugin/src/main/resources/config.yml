@@ -19,14 +19,13 @@ price-multipliers:
     priority: 2
 
 gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -70,14 +69,14 @@ gui:
     column: 3
 
   close:
-    material: barrier
+    item: barrier
     location:
       row: 6
       column: 5
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
   allow:
-    material: anvil
+    item: anvil
     name: "&aReforge Item"
     lore:
       - '&7Reforges the item on the left, giving'
@@ -89,7 +88,7 @@ gui:
       - ''
       - '&eClick to reforge!'
   allow-stone:
-    material: anvil
+    item: anvil
     name: "&aReforge Item"
     lore:
       - '&7Reforges the item on the left with'
@@ -102,7 +101,7 @@ gui:
       - ''
       - '&eClick to reforge!'
   no-item:
-    material: anvil
+    item: anvil
     name: "&eReforge Item"
     lore:
       - '&7Place an item on the left to'
@@ -110,7 +109,7 @@ gui:
       - '&7random modifier to the item that'
       - '&7grants stat boosts'
   invalid-item:
-    material: barrier
+    item: barrier
     name: "&cError!"
     lore:
       - '&7You cannot reforge this item!'

@@ -1,0 +1,28 @@
+package com.willfp.reforges.api
+
+import com.willfp.reforges.api.item.ReforgeItemsManager
+import com.willfp.reforges.api.menu.ReforgeMenusManager
+import com.willfp.reforges.api.reforge.ReforgesManager
+import com.willfp.reforges.api.reforging.ReforgingManager
+import org.bukkit.Bukkit
+
+/** Reforges' public API, registered with Bukkit's services manager while Reforges is enabled. */
+interface ReforgesApi {
+    /** Every loaded reforge and target. */
+    val reforges: ReforgesManager
+
+    /** Items' reforges and times reforged, and reforge stones: `/reforges give`. */
+    val items: ReforgeItemsManager
+
+    /** Reforging items: the reforge menu, `/reforges apply` and the reforge effects. */
+    val reforging: ReforgingManager
+
+    /** Opening the reforge menu: `/reforge` and `/reforges open`. */
+    val menus: ReforgeMenusManager
+
+    companion object {
+        @JvmStatic
+        fun get(): ReforgesApi =
+            Bukkit.getServicesManager().load(ReforgesApi::class.java) ?: error("Reforges is not enabled")
+    }
+}

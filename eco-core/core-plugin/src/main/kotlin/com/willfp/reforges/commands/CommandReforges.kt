@@ -1,25 +1,18 @@
 package com.willfp.reforges.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.reforges.plugin
-import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandReforges: PluginCommand(
-    plugin,
-    "reforges",
-    "reforges.command.reforges",
-    false
+internal fun EcoPlugin.reforgesCommand(services: CommandServices) = command(
+    name = "reforges",
+    permission = "reforges.command.reforges"
 ) {
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
-        )
-    }
-
-    init {
-        addSubcommand(CommandReload)
-            .addSubcommand(CommandGive)
-            .addSubcommand(CommandOpen)
-            .addSubcommand(CommandApply)
-    }
+    reloadSubcommand(
+        "reforges.command.reload",
+        "count" to { services.reforges.all().size }
+    )
+    giveCommand(services)
+    openCommand(services)
+    applyCommand(services)
 }

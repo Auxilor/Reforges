@@ -1,18 +1,19 @@
 package com.willfp.reforges.libreforge
 
-import com.willfp.eco.core.config.emptyConfig
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.eco.core.price.ConfiguredPrice
-import com.willfp.libreforge.ArgType
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.arguments
-import com.willfp.libreforge.effects.Effect
-import com.willfp.libreforge.triggers.TriggerData
-import com.willfp.libreforge.triggers.TriggerParameter
-import com.willfp.reforges.api.applyReforge
-import com.willfp.reforges.reforges.Reforges
+import com.willfp.reforges.reforges.service.ReforgeService
+import com.willfp.reforges.reforging.service.ReforgingService
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.effect.Effect
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectApplyReforge : Effect<NoCompileData>("apply_reforge") {
+class EffectApplyReforge(
+    private val reforges: ReforgeService,
+    private val reforging: ReforgingService
+) : Effect<NoCompileData>("apply_reforge") {
     override val description = "Applies the specified reforge to the item, if the reforge can be applied to it."
 
     override val categories = setOf("inventory")
@@ -28,8 +29,8 @@ object EffectApplyReforge : Effect<NoCompileData>("apply_reforge") {
 
     override val arguments = arguments {
         require(
-            "reforge",
-            "You must specify the reforge to apply!",
+            name = "reforge",
+            message = "You must specify the reforge to apply!",
             description = "The id of the reforge to apply to the item.",
             type = ArgType.STRING,
             example = "sharp"
@@ -38,12 +39,10 @@ object EffectApplyReforge : Effect<NoCompileData>("apply_reforge") {
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
-        val reforge = Reforges.getByKey(config.getString("reforge")) ?: return false
         val item = data.item ?: player.inventory.itemInMainHand
+        val reforge = reforges.find(config.getString("reforge"))?.takeIf { it.canBeAppliedTo(item) }
 
-        if (!reforge.canBeAppliedTo(item)) return false
-
-        player.applyReforge(item, reforge, ConfiguredPrice.createOrFree(emptyConfig()))
-        return true
+        reforge?.let { reforging.apply(player, item, it) }
+        return reforge != null
     }
 }

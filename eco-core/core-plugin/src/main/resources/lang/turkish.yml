@@ -1,0 +1,79 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&3&lReforges&r &8» &r"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% dövme yüklendi."
+
+  applied-reforge: "%reforge%&r dövmesi uygulandı!"
+  needs-player: "&cBir oyuncu belirtmelisin"
+  invalid-player: "&cGeçersiz oyuncu!"
+  needs-stone: "&cBir dövme taşı belirtmelisin"
+  invalid-stone: "&cGeçersiz dövme!"
+  give-success: "&a%reforge%&r dövme taşı &a%recipient%&r adlı oyuncuya verildi"
+  invalid-reforge: "&cGeçersiz dövme!"
+  needs-reforge: "&cBir dövme belirtmelisin"
+  no-item-in-hand: "&cElinde bir eşya tutmalısın!"
+  reforge-cannot-be-applied: "&c%reforge%&r&c bu eşyaya uygulanamaz!"
+  reforge-application-cancelled: "&cDövme uygulanamadı!"
+  no-reforge-available: "&cBu eşyaya hiçbir dövme uygulanamaz!"
+
+menu:
+  title: "Eşyayı Yeniden Döv"
+  close: "&cKapat"
+
+configs:
+  config:
+    gui:
+      allow:
+        name: "&aEşyayı Yeniden Döv"
+        lore:
+          - "&7Soldaki eşyayı yeniden döver ve"
+          - "&7ona istatistiklerini artıran"
+          - "&7rastgele bir değiştirici verir."
+          - ""
+          - "&7Fiyat:"
+          - "%price%"
+          - ""
+          - "&eYeniden dövmek için tıkla!"
+      allow-stone:
+        name: "&aEşyayı Yeniden Döv"
+        lore:
+          - "&7Soldaki eşyayı bir dövme taşıyla"
+          - "&7yeniden döver ve istatistiklerini"
+          - "&7artırmak için ona %stone%&7"
+          - "&7dövmesini verir."
+          - ""
+          - "&7Fiyat:"
+          - "%price%"
+          - ""
+          - "&eYeniden dövmek için tıkla!"
+      no-item:
+        name: "&eEşyayı Yeniden Döv"
+        lore:
+          - "&7Yeniden dövmek için soldaki yuvaya"
+          - "&7bir eşya koy! Yeniden dövme eşyaya"
+          - "&7istatistik artışı sağlayan"
+          - "&7rastgele bir değiştirici ekler"
+      invalid-item:
+        name: "&cHata!"
+        lore:
+          - "&7Bu eşyayı yeniden dövemezsin!"
+    reforge:
+      reforgable-suffix:
+        - ""
+        - "&8Bu eşya yeniden dövülebilir!"
