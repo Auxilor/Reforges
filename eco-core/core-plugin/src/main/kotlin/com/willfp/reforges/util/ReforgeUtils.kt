@@ -107,13 +107,13 @@ fun Collection<ReforgeTarget>.getRandomReforge(
     val weights = Reforges.values()
         .filter { reforge -> reforge.targets.any { it in this } && !reforge.requiresStone && reforge !in disallowed }
         .associateWith { it.getWeight(player) }
-        .filterValues { it > 0 }
+        .filterValues { it > 0 && it.isFinite() }
 
     if (weights.isEmpty()) {
         return null
     }
 
-    var roll = ThreadLocalRandom.current().nextDouble(weights.values.sum())
+    var roll = ThreadLocalRandom.current().nextDouble(weights.values.sum().coerceAtMost(Double.MAX_VALUE))
     return weights.entries.firstOrNull { (_, weight) ->
         roll -= weight
         roll < 0
