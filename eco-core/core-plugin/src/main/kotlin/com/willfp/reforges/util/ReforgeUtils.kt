@@ -113,9 +113,10 @@ fun Collection<ReforgeTarget>.getRandomReforge(
         return null
     }
 
-    var roll = ThreadLocalRandom.current().nextDouble(weights.values.sum().coerceAtMost(Double.MAX_VALUE))
+    val maxWeight = weights.values.max()
+    var roll = ThreadLocalRandom.current().nextDouble(weights.values.sumOf { it / maxWeight })
     return weights.entries.firstOrNull { (_, weight) ->
-        roll -= weight
+        roll -= weight / maxWeight
         roll < 0
     }?.key ?: weights.keys.last()
 }
