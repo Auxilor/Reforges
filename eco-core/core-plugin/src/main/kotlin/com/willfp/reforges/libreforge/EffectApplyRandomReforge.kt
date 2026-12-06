@@ -18,7 +18,8 @@ object EffectApplyRandomReforge : Effect<NoCompileData>("apply_random_reforge") 
     override val categories = setOf("inventory")
 
     override val additionalInfo = listOf(
-        "Does nothing if the item has no valid reforge targets."
+        "Does nothing if the item has no valid reforge targets.",
+        "Reforges are picked by their weight; a weight of 0 or less removes a reforge from random rolls."
     )
 
     override val parameters = setOf(
@@ -33,7 +34,7 @@ object EffectApplyRandomReforge : Effect<NoCompileData>("apply_random_reforge") 
         val targets = ReforgeTargets.getForItem(item)
         if (targets.isEmpty()) return false
 
-        val reforge = targets.getRandomReforge(disallowed = listOfNotNull(item.reforge)) ?: return false
+        val reforge = targets.getRandomReforge(player, disallowed = listOfNotNull(item.reforge)) ?: return false
 
         player.applyReforge(item, reforge, ConfiguredPrice.createOrFree(emptyConfig()))
         return true

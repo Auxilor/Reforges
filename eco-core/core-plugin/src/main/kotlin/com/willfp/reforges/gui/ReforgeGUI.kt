@@ -116,7 +116,7 @@ private class ActivatorSlot(
                     disallowed.add(currentReforge)
                 }
 
-                targets.getRandomReforge(disallowed = disallowed)
+                targets.getRandomReforge(player, disallowed = disallowed)
             }
 
             if (reforge == null) {

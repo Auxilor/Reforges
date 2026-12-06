@@ -5,10 +5,12 @@ import com.willfp.reforges.plugin
 import com.willfp.reforges.reforges.Reforge
 import com.willfp.reforges.reforges.ReforgeTarget
 import com.willfp.reforges.reforges.Reforges
+import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
 import org.bukkit.persistence.PersistentDataContainer
 import org.bukkit.persistence.PersistentDataType
+import java.util.concurrent.ThreadLocalRandom
 
 private val reforgeKey = plugin.namespacedKeyFactory.create("reforge")
 private val reforgeAmountKey = plugin.namespacedKeyFactory.create("reforge_amount")
@@ -99,16 +101,22 @@ var ItemStack.timesReforged: Int
     set(value) = this.fast().persistentDataContainer.set(reforgeAmountKey, PersistentDataType.INTEGER, value)
 
 fun Collection<ReforgeTarget>.getRandomReforge(
+    player: Player,
     disallowed: Collection<Reforge> = emptyList()
 ): Reforge? {
-    val applicable = mutableListOf<Reforge>()
+    val weights = Reforges.values()
+        .filter { reforge -> reforge.targets.any { it in this } && !reforge.requiresStone && reforge !in disallowed }
+        .associateWith { it.getWeight(player) }
+        .filterValues { it > 0 && it.isFinite() }
 
-    for (reforge in Reforges.values()) {
-        if (reforge.targets.intersect(this.toSet()).isNotEmpty() && !reforge.requiresStone) {
-            applicable.add(reforge)
-        }
+    if (weights.isEmpty()) {
+        return null
     }
 
-    applicable.removeAll(disallowed)
-    return applicable.randomOrNull()
+    val maxWeight = weights.values.max()
+    var roll = ThreadLocalRandom.current().nextDouble(weights.values.sumOf { it / maxWeight })
+    return weights.entries.firstOrNull { (_, weight) ->
+        roll -= weight / maxWeight
+        roll < 0
+    }?.key ?: weights.keys.last()
 }

@@ -11,6 +11,9 @@ description: # The lore to add to an item with this reforge:
 targets: # The targets that this reforge can be applied to
   - melee
 
+weight: # (Optional) The chance of this reforge being rolled, relative to the other reforges
+  value: 1 # Can use maths and placeholders (eg %player_level% * 2); 0 or less removes it from random rolls, defaults to 1
+
 # Options for the reforge stone
 stone:
   enabled: true # If this reforge requires the use of a reforge stone
