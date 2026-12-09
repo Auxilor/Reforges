@@ -37,7 +37,7 @@ import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.block.guard.preventPlacing
 import wiki.ecohub.game.item.Items
-import wiki.ecohub.modules.recipe.Recipes
+import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerHolderProvider
 import wiki.ecohub.ui.display.DisplayModule

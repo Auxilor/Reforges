@@ -9,9 +9,9 @@ import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.isEmptyStack
-import wiki.ecohub.modules.menus.getConfigItem
+import wiki.ecohub.modules.menus.helper.getConfigItem
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.CustomSlot
 
 /** The indicator and reforge button slots of one build of the reforge menu. */
