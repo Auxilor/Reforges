@@ -13,6 +13,7 @@ import org.bukkit.inventory.ItemStack
  */
 class ReforgeApplyEvent(
     player: Player,
+    /** The item being reforged. */
     val item: ItemStack,
     override var reforge: Reforge,
     /** The value of the price the player pays, with every multiplier; 0 when free. */
@@ -30,7 +31,9 @@ class ReforgeApplyEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Bukkit handler list holder. */
     companion object {
+        /** The handlers for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

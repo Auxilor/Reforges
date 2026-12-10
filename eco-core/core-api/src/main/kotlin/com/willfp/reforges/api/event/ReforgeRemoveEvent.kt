@@ -13,6 +13,7 @@ import org.bukkit.inventory.ItemStack
  */
 class ReforgeRemoveEvent(
     player: Player,
+    /** The item the reforge is taken off. */
     val item: ItemStack,
     override val reforge: Reforge
 ) : PlayerEvent(player), Cancellable, ReforgeEvent {
@@ -26,7 +27,9 @@ class ReforgeRemoveEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Bukkit handler list holder. */
     companion object {
+        /** The handlers for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

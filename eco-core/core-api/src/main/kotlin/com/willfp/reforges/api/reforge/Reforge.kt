@@ -2,6 +2,7 @@ package com.willfp.reforges.api.reforge
 
 /** A reforge loaded from `reforges/<id>.yml`. */
 interface Reforge {
+    /** The id, from the file name. */
     val id: String
 
     /** The `name`, with colour codes. */

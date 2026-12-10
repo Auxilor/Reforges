@@ -19,6 +19,12 @@ interface ReforgeItemsManager {
     /** How many times [itemStack] was reforged, which scales the price of the next reforge. */
     fun getTimesReforged(itemStack: ItemStack): Int
 
+    /**
+     * Sets how many times [itemStack] was reforged.
+     *
+     * @param itemStack The item.
+     * @param times The new count.
+     */
     fun setTimesReforged(itemStack: ItemStack, times: Int)
 
     /** The reforge [itemStack] is the stone of, or null when it is not the stone of a loaded reforge. */

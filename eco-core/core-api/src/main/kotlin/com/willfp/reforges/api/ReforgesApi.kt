@@ -20,7 +20,14 @@ interface ReforgesApi {
     /** Opening the reforge menu: `/reforge` and `/reforges open`. */
     val menus: ReforgeMenusManager
 
+    /** Lookup of the registered API. */
     companion object {
+        /**
+         * Gets the API registered by Reforges.
+         *
+         * @return The API.
+         * @throws IllegalStateException If Reforges is not enabled.
+         */
         @JvmStatic
         fun get(): ReforgesApi =
             Bukkit.getServicesManager().load(ReforgesApi::class.java) ?: error("Reforges is not enabled")
