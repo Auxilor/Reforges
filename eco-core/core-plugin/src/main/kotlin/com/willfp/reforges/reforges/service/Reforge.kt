@@ -11,13 +11,16 @@ import wiki.ecohub.ui.text.StringUtils
 /** A reforge loaded from `reforges/<id>.yml`. */
 class Reforge(
     override val id: String,
-    override val name: String,
-    override val description: List<String>,
+    text: ReforgeText,
     override val targets: List<Target>,
     override val stone: ReforgeStone,
     effects: ReforgeEffects,
     private val weight: (Player?) -> Double = { 1.0 }
 ) : ApiReforge {
+    override val name: String = text.name
+
+    override val description: List<String> = text.description
+
     /** The libreforge holder giving this reforge's effects to reforged items. */
     val holder = ReforgeHolder(this, effects)
 
@@ -44,3 +47,9 @@ class Reforge(
 
     override fun toString(): String = "Reforge{$id}"
 }
+
+/** A reforge's [name] and [description], as configured. */
+class ReforgeText(
+    val name: String,
+    val description: List<String>
+)

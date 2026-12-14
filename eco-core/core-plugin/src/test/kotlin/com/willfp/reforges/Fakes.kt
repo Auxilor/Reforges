@@ -6,6 +6,7 @@ import com.willfp.reforges.reforges.service.Reforge
 import com.willfp.reforges.reforges.service.ReforgeEffects
 import com.willfp.reforges.reforges.service.ReforgeService
 import com.willfp.reforges.reforges.service.ReforgeStone
+import com.willfp.reforges.reforges.service.ReforgeText
 import com.willfp.reforges.reforges.service.StonePricing
 import com.willfp.reforges.targets.service.Target
 import io.mockk.every
@@ -39,8 +40,7 @@ fun reforge(
 
     return Reforge(
         id = id,
-        name = id.uppercase(),
-        description = listOf("&a+5% Damage"),
+        text = ReforgeText(name = id.uppercase(), description = listOf("&a+5% Damage")),
         targets = targets,
         stone = ReforgeStone(
             enabled = requiresStone,

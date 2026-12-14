@@ -7,6 +7,7 @@ import com.willfp.reforges.reforges.service.Reforge
 import com.willfp.reforges.reforges.service.ReforgeEffects
 import com.willfp.reforges.reforges.service.ReforgeItemStore
 import com.willfp.reforges.reforges.service.ReforgeStone
+import com.willfp.reforges.reforges.service.ReforgeText
 import com.willfp.reforges.reforges.service.StonePricing
 import com.willfp.reforges.targets.service.Target
 import com.willfp.reforges.targets.service.TargetService
@@ -34,8 +35,7 @@ class ReforgeLoader(
 
         return Reforge(
             id = id,
-            name = name,
-            description = config.getStrings("description"),
+            text = ReforgeText(name = name, description = config.getStrings("description")),
             targets = config.getStrings("targets").mapNotNull { target(it, context) },
             stone = stone(id, name, config),
             effects = ReforgeEffects(

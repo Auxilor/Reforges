@@ -66,8 +66,15 @@ class ReforgingService(
     fun randomReforgeFor(item: ItemStack, player: Player? = null): Reforge? =
         randomReforge(targets.targetsOf(item), listOfNotNull(itemStore.reforgeOf(item)), player)
 
-    /** A random reforge for one of [itemTargets] that needs no stone and is not [disallowed], picked by weight for [player]. */
-    fun randomReforge(itemTargets: Collection<Target>, disallowed: Collection<Reforge>, player: Player? = null): Reforge? {
+    /**
+     * A random reforge for one of [itemTargets] that needs no stone and is not [disallowed],
+     * picked by weight for [player].
+     */
+    fun randomReforge(
+        itemTargets: Collection<Target>,
+        disallowed: Collection<Reforge>,
+        player: Player? = null
+    ): Reforge? {
         val weights = reforges.all()
             .filter { reforge -> !reforge.requiresStone && reforge.targets.any { it in itemTargets } }
             .filterNot { it in disallowed }
