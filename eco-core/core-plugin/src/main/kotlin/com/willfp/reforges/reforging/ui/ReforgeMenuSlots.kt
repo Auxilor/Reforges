@@ -49,7 +49,7 @@ internal class ReforgeMenuSlots(
         val item = captured.item[player] ?: return
         val stoneInMenu = itemStore.stoneOf(captured.stone[player])
         val usedStone = stoneInMenu != null && stoneInMenu.canBeAppliedTo(item)
-        val reforge = if (usedStone) stoneInMenu else reforging.randomReforgeFor(item)
+        val reforge = if (usedStone) stoneInMenu else reforging.randomReforgeFor(item, player)
         val price = menu.reforgeStatus[player].price
 
         when {

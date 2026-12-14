@@ -27,12 +27,13 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ## The structure of a reforge
 
-A reforge has four parts:
+A reforge has five parts:
 
 | Part | What it controls |
 | --- | --- |
 | **Display** | The reforge name and the lore it adds to an item |
 | **Targets** | Which item types the reforge can roll on |
+| **Weight** | Optional. How likely the reforge is to be rolled |
 | **Reforge stone** | An optional craftable stone that applies the reforge, with its own price |
 | **Effects** | The functionality: effects, conditions, and on-reforge effects |
 
@@ -48,6 +49,10 @@ description: # Lore lines added to a reforged item
 # === Targets: which items it can roll on ===
 targets: # Item types this reforge can be applied to
   - melee
+
+# === Weight: how likely it is to be rolled ===
+weight:
+  value: 1 # Optional. The roll weight; supports maths and placeholders, e.g. %player_level% * 2
 
 # === Reforge stone: optional craftable applicator ===
 stone:
@@ -112,6 +117,19 @@ targets: # Item types this reforge can be applied to
   - melee
 ```
 
+### Weight
+
+`weight.value` sets how likely the reforge is to be rolled in the reforge menu and by the `apply_random_reforge` effect. Weights are relative: a reforge with a weight of `3` is rolled three times as often as one with a weight of `1`. The value is evaluated for the player reforging, so it supports maths and placeholders. A reforge with no weight has a weight of `1`.
+
+```yaml
+weight:
+  value: 1 # Optional. The roll weight; supports maths and placeholders, e.g. %player_level% * 2
+```
+
+:::tip
+Set the weight to `0` to remove a reforge from random rolls. It can still be applied with its stone or `/reforges apply`.
+:::
+
 ### Reforge stone
 
 Set `stone.enabled: true` to make the reforge obtainable only through a stone, removing it from the random pool. The stone is a normal item with an optional recipe, and `stone.price` overrides the default reforge price when applying it. Stone prices do not scale with repeated reforging unless you set `stone.cost-exponent`, which works like `reforge.cost-exponent` in config.
@@ -171,7 +189,7 @@ Effects, conditions, and triggers are a shared system documented separately, not
 
 :::tip Troubleshooting
 - **Reforge won't load after a reload?** The file name has a capital, space, or hyphen. Rename it to lowercase letters, numbers, and underscores only.
-- **Reforge never shows in the menu?** Its `targets` don't match the item you placed, or `stone.enabled` is `true` so it only applies through its stone.
+- **Reforge never shows in the menu?** Its `targets` don't match the item you placed, `stone.enabled` is `true` so it only applies through its stone, or its `weight.value` is `0` or less.
 - **Effects do nothing?** The effect's `triggers` don't fire for that action; check the trigger against the effects docs.
 :::
 

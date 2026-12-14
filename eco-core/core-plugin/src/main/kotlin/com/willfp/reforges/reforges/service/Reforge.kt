@@ -4,6 +4,7 @@ import com.willfp.reforges.api.reforge.Reforge as ApiReforge
 import com.willfp.reforges.targets.service.Target
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.TextDecoration
+import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.ui.text.StringUtils
 
@@ -14,7 +15,8 @@ class Reforge(
     override val description: List<String>,
     override val targets: List<Target>,
     override val stone: ReforgeStone,
-    effects: ReforgeEffects
+    effects: ReforgeEffects,
+    private val weight: (Player?) -> Double = { 1.0 }
 ) : ApiReforge {
     /** The libreforge holder giving this reforge's effects to reforged items. */
     val holder = ReforgeHolder(this, effects)
@@ -29,6 +31,9 @@ class Reforge(
 
     override val requiresStone: Boolean
         get() = stone.enabled
+
+    /** How likely this reforge is to be rolled for [player], relative to the others; 0 or less never rolls it. */
+    fun weightFor(player: Player?): Double = weight(player)
 
     /** If one of the reforge's targets has [item]. */
     fun canBeAppliedTo(item: ItemStack?): Boolean = targets.any { target -> target.items.any { it.matches(item) } }

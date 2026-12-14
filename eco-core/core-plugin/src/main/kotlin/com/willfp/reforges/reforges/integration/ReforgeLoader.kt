@@ -45,7 +45,10 @@ class ReforgeLoader(
                     config.getSubsections("on-reforge-effects"),
                     context.violationContext.with("on-reforge-effects")
                 )
-            )
+            ),
+            weight = { player ->
+                if (config.has("weight.value")) config.getDoubleFromExpression("weight.value", player) else 1.0
+            }
         )
     }
 

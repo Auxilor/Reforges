@@ -13,6 +13,7 @@ import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.TriggerData
+import java.util.concurrent.ThreadLocalRandom
 
 /** Applying reforges to items, and picking random ones. */
 class ReforgingService(
@@ -58,13 +59,30 @@ class ReforgingService(
         return removed != null
     }
 
-    /** A random reforge for [item] that needs no stone and is not already on it, or null for none. */
-    fun randomReforgeFor(item: ItemStack): Reforge? =
-        randomReforge(targets.targetsOf(item), listOfNotNull(itemStore.reforgeOf(item)))
+    /**
+     * A random reforge for [item] that needs no stone and is not already on it, picked by weight for
+     * [player], or null for none.
+     */
+    fun randomReforgeFor(item: ItemStack, player: Player? = null): Reforge? =
+        randomReforge(targets.targetsOf(item), listOfNotNull(itemStore.reforgeOf(item)), player)
 
-    /** A random reforge for one of [itemTargets] that needs no stone and is not [disallowed]. */
-    fun randomReforge(itemTargets: Collection<Target>, disallowed: Collection<Reforge>): Reforge? = reforges.all()
-        .filter { reforge -> !reforge.requiresStone && reforge.targets.any { it in itemTargets } }
-        .filterNot { it in disallowed }
-        .randomOrNull()
+    /** A random reforge for one of [itemTargets] that needs no stone and is not [disallowed], picked by weight for [player]. */
+    fun randomReforge(itemTargets: Collection<Target>, disallowed: Collection<Reforge>, player: Player? = null): Reforge? {
+        val weights = reforges.all()
+            .filter { reforge -> !reforge.requiresStone && reforge.targets.any { it in itemTargets } }
+            .filterNot { it in disallowed }
+            .associateWith { it.weightFor(player) }
+            .filterValues { it > 0 && it.isFinite() }
+
+        if (weights.isEmpty()) {
+            return null
+        }
+
+        var roll = ThreadLocalRandom.current().nextDouble(weights.values.sum())
+
+        return weights.entries.firstOrNull { (_, weight) ->
+            roll -= weight
+            roll < 0
+        }?.key ?: weights.keys.last()
+    }
 }

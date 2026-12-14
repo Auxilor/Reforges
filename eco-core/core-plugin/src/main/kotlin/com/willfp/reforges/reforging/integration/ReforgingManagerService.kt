@@ -25,7 +25,7 @@ class ReforgingManagerService(
         reforges.loaded(reforge)?.let { reforging.apply(player, itemStack, it) } == true
 
     override fun applyRandomReforge(player: Player, itemStack: ItemStack): Reforge? =
-        reforging.randomReforgeFor(itemStack)?.takeIf { reforging.apply(player, itemStack, it) }
+        reforging.randomReforgeFor(itemStack, player)?.takeIf { reforging.apply(player, itemStack, it) }
 
     override fun removeReforge(player: Player, itemStack: ItemStack): Boolean = reforging.remove(player, itemStack)
 
