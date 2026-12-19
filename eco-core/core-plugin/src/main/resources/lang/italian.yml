@@ -1,0 +1,79 @@
+# Italian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&3&lReforges&r &8» &r"
+  no-permission: "&cNon hai il permesso di farlo!"
+  not-player: "&cQuesto comando può essere eseguito solo da un giocatore"
+  invalid-command: "&cSottocomando sconosciuto!"
+  reloaded: "Ricaricato in %time%ms! Caricate %count% riforgie."
+
+  applied-reforge: "Riforgia %reforge%&r applicata!"
+  needs-player: "&cDevi specificare un giocatore"
+  invalid-player: "&cGiocatore non valido!"
+  needs-stone: "&cDevi specificare una pietra di riforgia"
+  invalid-stone: "&cRiforgia non valida!"
+  give-success: "Data la pietra di riforgia &a%reforge%&r a &a%recipient%"
+  invalid-reforge: "&cRiforgia non valida!"
+  needs-reforge: "&cDevi specificare una riforgia"
+  no-item-in-hand: "&cDevi tenere in mano un oggetto!"
+  reforge-cannot-be-applied: "&c%reforge%&r&c non può essere applicata a quell'oggetto!"
+  reforge-application-cancelled: "&cImpossibile applicare la riforgia!"
+  no-reforge-available: "&cNessuna riforgia può essere applicata a questo oggetto!"
+
+menu:
+  title: "Riforgia oggetto"
+  close: "&cChiudi"
+
+configs:
+  config:
+    gui:
+      allow:
+        name: "&aRiforgia oggetto"
+        lore:
+          - "&7Riforgia l'oggetto a sinistra, dandogli"
+          - "&7un modificatore casuale che"
+          - "&7ne migliora le statistiche."
+          - ""
+          - "&7Prezzo:"
+          - "%price%"
+          - ""
+          - "&eClicca per riforgiare!"
+      allow-stone:
+        name: "&aRiforgia oggetto"
+        lore:
+          - "&7Riforgia l'oggetto a sinistra con"
+          - "&7una pietra di riforgia, dandogli"
+          - "&7la riforgia %stone%&7 per"
+          - "&7migliorarne le statistiche."
+          - ""
+          - "&7Prezzo:"
+          - "%price%"
+          - ""
+          - "&eClicca per riforgiare!"
+      no-item:
+        name: "&eRiforgia oggetto"
+        lore:
+          - "&7Metti un oggetto a sinistra per"
+          - "&7riforgiarlo! Riforgiare aggiunge"
+          - "&7all'oggetto un modificatore casuale"
+          - "&7che ne migliora le statistiche"
+      invalid-item:
+        name: "&cErrore!"
+        lore:
+          - "&7Non puoi riforgiare questo oggetto!"
+    reforge:
+      reforgable-suffix:
+        - ""
+        - "&8Questo oggetto può essere riforgiato!"

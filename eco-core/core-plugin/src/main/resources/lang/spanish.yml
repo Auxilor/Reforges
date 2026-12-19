@@ -1,0 +1,79 @@
+# Spanish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&3&lReforges&r &8» &r"
+  no-permission: "&c¡No tienes permiso para hacer esto!"
+  not-player: "&cEste comando solo puede usarlo un jugador"
+  invalid-command: "&c¡Subcomando desconocido!"
+  reloaded: "¡Recargado en %time%ms! %count% reforjas cargadas."
+
+  applied-reforge: "¡Reforja %reforge%&r aplicada!"
+  needs-player: "&cDebes indicar un jugador"
+  invalid-player: "&c¡Jugador no válido!"
+  needs-stone: "&cDebes indicar una piedra de reforja"
+  invalid-stone: "&c¡Reforja no válida!"
+  give-success: "Se dio la piedra de reforja &a%reforge%&r a &a%recipient%"
+  invalid-reforge: "&c¡Reforja no válida!"
+  needs-reforge: "&cDebes indicar una reforja"
+  no-item-in-hand: "&c¡Debes sostener un objeto!"
+  reforge-cannot-be-applied: "&c¡%reforge%&r&c no se puede aplicar a ese objeto!"
+  reforge-application-cancelled: "&c¡No se pudo aplicar la reforja!"
+  no-reforge-available: "&c¡No se puede aplicar ninguna reforja a este objeto!"
+
+menu:
+  title: "Reforjar objeto"
+  close: "&cCerrar"
+
+configs:
+  config:
+    gui:
+      allow:
+        name: "&aReforjar objeto"
+        lore:
+          - "&7Reforja el objeto de la izquierda y le"
+          - "&7da un modificador aleatorio que"
+          - "&7mejora sus estadísticas."
+          - ""
+          - "&7Precio:"
+          - "%price%"
+          - ""
+          - "&e¡Haz clic para reforjar!"
+      allow-stone:
+        name: "&aReforjar objeto"
+        lore:
+          - "&7Reforja el objeto de la izquierda con"
+          - "&7una piedra de reforja y le da"
+          - "&7la reforja %stone%&7 para"
+          - "&7mejorar sus estadísticas."
+          - ""
+          - "&7Precio:"
+          - "%price%"
+          - ""
+          - "&e¡Haz clic para reforjar!"
+      no-item:
+        name: "&eReforjar objeto"
+        lore:
+          - "&7¡Coloca un objeto a la izquierda para"
+          - "&7reforjarlo! Reforjar un objeto le añade"
+          - "&7un modificador aleatorio que"
+          - "&7mejora sus estadísticas"
+      invalid-item:
+        name: "&c¡Error!"
+        lore:
+          - "&7¡No puedes reforjar este objeto!"
+    reforge:
+      reforgable-suffix:
+        - ""
+        - "&8¡Este objeto se puede reforjar!"
