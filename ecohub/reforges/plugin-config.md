@@ -12,22 +12,22 @@ sidebar_position: 4
 ## Default config.yml
 
 ```yaml
-discover-recipes: true # If reforge stone recipes show in the recipe book once unlocked
-no-offhand: false # If true, reforges never apply to the offhand slot; needs a restart, not a reload
+discover-recipes: true # If reforge stone recipes show in the recipe book once unlocked.
+no-offhand: false # If true, reforges never apply to the offhand slot. Needs a restart, not a reload.
 
 # Price multipliers by permission. A player's price is multiplied by the
 # highest-priority multiplier they have permission for, so a player with both
 # the vip and mvp nodes below gets the mvp one, as it has the higher priority.
 price-multipliers:
   - permission: reforges.mutliplier.vip
-    multiplier: 0.8 # 20% off
+    multiplier: 0.8 # 20% off.
     priority: 1
   - permission: reforges.mutliplier.mvp
-    multiplier: 0.7 # 30% off
+    multiplier: 0.7 # 30% off.
     priority: 2
 
 gui:
-  rows: 6 # Number of rows in the menu, 1 to 6
+  rows: 6 # Number of rows in the menu, 1 to 6.
 
   mask:
     # The mask fills the menu background. List the materials, then draw a
@@ -45,8 +45,8 @@ gui:
       - "011101110"
 
   show-allowed:
-    allow-material: lime_stained_glass_pane # Shown in a marked slot when the item can be reforged
-    deny-material: red_stained_glass_pane # Shown in a marked slot when it cannot
+    allow-material: lime_stained_glass_pane # Shown in a marked slot when the item can be reforged.
+    deny-material: red_stained_glass_pane # Shown in a marked slot when it cannot.
     # 1 marks a show-allowed slot, 0 leaves the slot to the mask above.
     pattern:
       - "100000001"
@@ -56,27 +56,27 @@ gui:
       - "100000001"
       - "100000001"
 
-  activator-slot: # The slot players click to reforge
+  activator-slot: # The slot players click to reforge.
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  stone-slot: # The slot a reforge stone goes in
+  stone-slot: # The slot a reforge stone goes in.
     row: 4
     column: 7
 
-  item-slot: # The slot the item to reforge goes in
+  item-slot: # The slot the item to reforge goes in.
     row: 4
     column: 3
 
-  close: # The button that closes the menu
+  close: # The button that closes the menu.
     material: barrier
     location:
       row: 6
       column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  allow: # The activator item when an item is ready to reforge
+  allow: # The activator item when an item is ready to reforge.
     material: anvil
     name: "&aReforge Item"
     lore:
@@ -85,17 +85,17 @@ gui:
       - '&7boosts its stats.'
       - ''
       - '&7Price:'
-      - '%price%' # Replaced with the current reforge price
+      - '%price%' # Replaced with the current reforge price.
       - ''
       - '&eClick to reforge!'
 
-  allow-stone: # The activator item when a reforge stone is loaded
+  allow-stone: # The activator item when a reforge stone is loaded.
     material: anvil
     name: "&aReforge Item"
     lore:
       - '&7Reforges the item on the left with'
       - '&7a reforge stone, giving it'
-      - '&7the %stone%&7 reforge to' # %stone% is the loaded stone's reforge name
+      - '&7the %stone%&7 reforge to' # %stone% is the loaded stone's reforge name.
       - '&7boost its stats.'
       - ''
       - '&7Price:'
@@ -103,7 +103,7 @@ gui:
       - ''
       - '&eClick to reforge!'
 
-  no-item: # The activator item when the item slot is empty
+  no-item: # The activator item when the item slot is empty.
     material: anvil
     name: "&eReforge Item"
     lore:
@@ -112,34 +112,34 @@ gui:
       - '&7random modifier to the item that'
       - '&7grants stat boosts'
 
-  invalid-item: # The activator item when the placed item cannot be reforged
+  invalid-item: # The activator item when the placed item cannot be reforged.
     material: barrier
     name: "&cError!"
     lore:
       - '&7You cannot reforge this item!'
 
-  sound: # Played on a successful reforge
+  sound: # Played on a successful reforge.
     enabled: true
     sound: BLOCK_ANVIL_USE
     pitch: 1
     volume: 1
     category: PLAYERS
 
-  open-sound: # Played when the menu opens
+  open-sound: # Played when the menu opens.
     enabled: true
     sound: BLOCK_ANVIL_PLACE
     pitch: 0.8
     volume: 1
     category: UI
 
-  stone-sound: # Played when a reforge stone is applied
+  stone-sound: # Played when a reforge stone is applied.
     enabled: true
     sound: ENTITY_ENDER_DRAGON_HURT
     pitch: 0.5
     volume: 1
     category: PLAYERS
 
-  cannot-afford-sound: # Played when the player can't afford the reforge
+  cannot-afford-sound: # Played when the player can't afford the reforge.
     enabled: true
     sound: ENTITY_VILLAGER_NO
     pitch: 0.8
@@ -147,22 +147,22 @@ gui:
     category: PLAYERS
 
 reforge:
-  price: # Default cost to reforge, unless a reforge sets its own; see https://hub.auxilor.io/wiki/eco/the-price-lookup-system
+  price: # Default cost to reforge, unless a reforge sets its own. See https://hub.auxilor.io/wiki/eco/the-price-lookup-system
     value: 7500
     type: coins
     display: "&6$%value%"
 
-  cost-exponent: 1.15 # Price scales as (times this item has been reforged ^ exponent) * price; reforge stones use their own stone.cost-exponent instead
+  cost-exponent: 1.15 # Price scales as (times this item has been reforged ^ exponent) * price. Reforge stones use their own stone.cost-exponent instead.
 
-  show-reforgable: true # If reforgable items get the suffix below added to their lore
-  reforgable-suffix: # Lore appended to items that can be reforged
+  show-reforgable: true # If reforgable items get the suffix below added to their lore.
+  reforgable-suffix: # Lore appended to items that can be reforged.
     - ""
     - "&8This item can be reforged!"
 
-  display-in-lore: true # If a reforge's description shows in the item's lore
-  display-in-name: true # If the reforge name shows in the item's name
+  display-in-lore: true # If a reforge's description shows in the item's lore.
+  display-in-name: true # If the reforge name shows in the item's name.
 
-  reforged-prefix: # Lore shown above a reforged item's description; %reforge% is the reforge name
+  reforged-prefix: # Lore shown above a reforged item's description; %reforge% is the reforge name.
     - ""
     - "%reforge%"
 ```

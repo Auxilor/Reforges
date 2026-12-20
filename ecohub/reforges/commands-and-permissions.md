@@ -3,7 +3,7 @@ title: "Commands and Permissions"
 sidebar_position: 3
 ---
 
-Every command Reforges adds, with the permission node that controls it. Grant the nodes you want players or staff to have; all of them default to operators.
+Every command Reforges adds, with the permission node that controls it. `/reforge` and the base `/reforges` command (`reforges.command.reforges`) are for everyone by default; the rest default to operators. `reforges.command.*` grants every command, and `reforges.*` every permission.
 
 | Command                                    | Description                                                                   | Permission                 |
 |--------------------------------------------|-------------------------------------------------------------------------------|----------------------------|
@@ -12,8 +12,6 @@ Every command Reforges adds, with the permission node that controls it. Grant th
 | `/reforges give <player> <stone> [amount]` | Give a player a reforge stone (e.g. `/reforges give <player> lavish 2`)       | `reforges.command.give`    |
 | `/reforges open <player>`                  | Open the reforge menu for another player                                      | `reforges.command.open`    |
 | `/reforges reload`                         | Reload the plugin                                                             | `reforges.command.reload`  |
-| `/reforges import <id>`                    | Import a reforge from [lrcdb](https://lrcdb.auxilor.io/)                      | `reforges.command.import`  |
-| `/reforges export <id>`                    | Export a reforge to [lrcdb](https://lrcdb.auxilor.io/)                        | `reforges.command.export`  |
 
 <hr/>
 
