@@ -98,6 +98,6 @@ internal class IndicatorSlot(
     private val denied: ItemStack
 ) : CustomSlot() {
     init {
-        init(slot { player, menu -> if (menu.reforgeStatus[player].status.allowed) allowed else denied })
+        init(slot(provider = { player, menu -> if (menu.reforgeStatus[player].status.allowed) allowed else denied }))
     }
 }

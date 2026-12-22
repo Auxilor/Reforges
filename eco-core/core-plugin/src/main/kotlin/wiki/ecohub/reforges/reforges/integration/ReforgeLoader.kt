@@ -108,9 +108,9 @@ class ReforgeLoader(
         !config.has("stone.price") -> null
         config.getDouble("stone.price") > 0 -> ConfiguredPrice.createOrFree(
             config {
-                "value" to config.getDouble("stone.price")
-                "type" to "coins"
-                "display" to "%value%"
+                "value" setTo config.getDouble("stone.price")
+                "type" setTo "coins"
+                "display" setTo "%value%"
             }
         )
         else -> ConfiguredPrice.createOrFree(config.getSubsection("stone.price"))
