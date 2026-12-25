@@ -68,7 +68,8 @@ class ReforgingService(
 
     /**
      * A random reforge for one of [itemTargets] that needs no stone and is not [disallowed],
-     * picked by weight for [player].
+     * picked by weight for [player]. Weights are taken relative to the largest, as the sum of huge
+     * ones would be infinite.
      */
     fun randomReforge(
         itemTargets: Collection<Target>,
@@ -85,10 +86,11 @@ class ReforgingService(
             return null
         }
 
-        var roll = ThreadLocalRandom.current().nextDouble(weights.values.sum())
+        val largest = weights.values.max()
+        var roll = ThreadLocalRandom.current().nextDouble(weights.values.sumOf { it / largest })
 
         return weights.entries.firstOrNull { (_, weight) ->
-            roll -= weight
+            roll -= weight / largest
             roll < 0
         }?.key ?: weights.keys.last()
     }
