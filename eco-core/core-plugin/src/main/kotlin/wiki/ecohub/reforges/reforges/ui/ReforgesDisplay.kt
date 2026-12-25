@@ -118,11 +118,18 @@ class ReforgesDisplay(
             return
         }
 
-        val fastItem = FastItemStack.wrap(itemStack)
-        val originalName = fastItem.persistentDataContainer.get(ReforgeKeys.originalName, PersistentDataType.STRING)
+        val originalName = itemStack.fast().persistentDataContainer
+            .get(ReforgeKeys.originalName, PersistentDataType.STRING)
             ?: return
 
-        fastItem.setDisplayName(StringUtils.jsonToComponent(originalName))
+        val meta = itemStack.itemMeta
+        meta.setDisplayName(null)
+        itemStack.itemMeta = meta
+
+        val fastItem = FastItemStack.wrap(itemStack)
+        if (StringUtils.componentToJson(fastItem.getDisplayNameComponent()) != originalName) {
+            fastItem.setDisplayName(StringUtils.jsonToComponent(originalName))
+        }
         fastItem.persistentDataContainer.remove(ReforgeKeys.originalName)
     }
 }
