@@ -77,7 +77,9 @@ class ReforgesPlugin : EcoPlugin() {
         Items.registerTag(ReforgedTag(this, itemStore))
         Items.registerTag(ReforgeStoneTag(this, reforges, itemStore))
 
-        registerHolderProvider(ReforgeFinder(itemStore).toHolderProvider())
+        registerHolderProvider(
+            ReforgeFinder(itemStore, ignoresOffhand = configYml.getBool("no-offhand")).toHolderProvider()
+        )
 
         preventPlacing { itemStore.stoneOf(it) != null }
 
