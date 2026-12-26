@@ -1,0 +1,79 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&3&lReforges&r &8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %count% Umschmiedungen geladen."
+
+  applied-reforge: "Umschmiedung %reforge%&r angewendet!"
+  needs-player: "&cDu musst einen Spieler angeben"
+  invalid-player: "&cUngültiger Spieler!"
+  needs-stone: "&cDu musst einen Umschmiedestein angeben"
+  invalid-stone: "&cUngültige Umschmiedung!"
+  give-success: "Umschmiedestein &a%reforge%&r an &a%recipient%&r gegeben"
+  invalid-reforge: "&cUngültige Umschmiedung!"
+  needs-reforge: "&cDu musst eine Umschmiedung angeben"
+  no-item-in-hand: "&cDu musst ein Item in der Hand halten!"
+  reforge-cannot-be-applied: "&c%reforge%&r&c kann nicht auf dieses Item angewendet werden!"
+  reforge-application-cancelled: "&cDie Umschmiedung konnte nicht angewendet werden!"
+  no-reforge-available: "&cAuf dieses Item kann keine Umschmiedung angewendet werden!"
+
+menu:
+  title: "Item umschmieden"
+  close: "&cSchließen"
+
+configs:
+  config:
+    gui:
+      allow:
+        name: "&aItem umschmieden"
+        lore:
+          - "&7Schmiedet das Item links um und gibt"
+          - "&7ihm einen zufälligen Modifikator,"
+          - "&7der seine Werte verbessert."
+          - ""
+          - "&7Preis:"
+          - "%price%"
+          - ""
+          - "&eKlicke zum Umschmieden!"
+      allow-stone:
+        name: "&aItem umschmieden"
+        lore:
+          - "&7Schmiedet das Item links mit einem"
+          - "&7Umschmiedestein um und gibt ihm"
+          - "&7die Umschmiedung %stone%&7, um"
+          - "&7seine Werte zu verbessern."
+          - ""
+          - "&7Preis:"
+          - "%price%"
+          - ""
+          - "&eKlicke zum Umschmieden!"
+      no-item:
+        name: "&eItem umschmieden"
+        lore:
+          - "&7Lege links ein Item hinein, um"
+          - "&7es umzuschmieden! Umschmieden gibt"
+          - "&7dem Item einen zufälligen Modifikator,"
+          - "&7der seine Werte verbessert"
+      invalid-item:
+        name: "&cFehler!"
+        lore:
+          - "&7Dieses Item kann nicht umgeschmiedet werden!"
+    reforge:
+      reforgable-suffix:
+        - ""
+        - "&8Dieses Item kann umgeschmiedet werden!"
