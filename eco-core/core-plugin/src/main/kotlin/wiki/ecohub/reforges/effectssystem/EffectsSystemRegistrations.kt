@@ -1,4 +1,4 @@
-package wiki.ecohub.reforges.libreforge
+package wiki.ecohub.reforges.effectssystem
 
 import wiki.ecohub.reforges.reforges.service.ReforgeItemStore
 import wiki.ecohub.reforges.reforges.service.ReforgeService
@@ -8,8 +8,8 @@ import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.rules.filter.Filters
 import wiki.ecohub.rules.trigger.Triggers
 
-/** Every libreforge node Reforges adds. */
-class LibreforgeRegistrations(
+/** Every effects system node Reforges adds. */
+class EffectsSystemRegistrations(
     private val reforges: ReforgeService,
     private val itemStore: ReforgeItemStore,
     private val reforging: ReforgingService

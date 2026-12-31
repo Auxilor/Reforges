@@ -1,9 +1,9 @@
-package wiki.ecohub.reforges.libreforge
+package wiki.ecohub.reforges.effectssystem
 
-import wiki.ecohub.reforges.api.event.ReforgeEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.reforges.api.event.ReforgeEvent
 import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 

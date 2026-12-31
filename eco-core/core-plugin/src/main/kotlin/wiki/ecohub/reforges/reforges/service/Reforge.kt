@@ -21,7 +21,7 @@ class Reforge(
 
     override val description: List<String> = text.description
 
-    /** The libreforge holder giving this reforge's effects to reforged items. */
+    /** The effect holder giving this reforge's effects to reforged items. */
     val holder = ReforgeHolder(this, effects)
 
     /** The `on-reforge-effects`, run on the player each time the reforge is applied. */
