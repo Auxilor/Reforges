@@ -1,11 +1,11 @@
-package wiki.ecohub.reforges.libreforge
+package wiki.ecohub.reforges.effectssystem
 
-import wiki.ecohub.reforges.reforges.service.ReforgeService
-import wiki.ecohub.reforges.reforging.service.ReforgingService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.reforges.reforges.service.ReforgeService
+import wiki.ecohub.reforges.reforging.service.ReforgingService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

@@ -1,5 +1,14 @@
 package wiki.ecohub.reforges
 
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.LegacyLocation
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.game.block.guard.preventPlacing
+import wiki.ecohub.game.item.Items
+import wiki.ecohub.modules.recipe.crafting.Recipes
+import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.reforges.api.ReforgesApi
 import wiki.ecohub.reforges.commands.CommandServices
 import wiki.ecohub.reforges.commands.reforgeCommand
@@ -10,7 +19,7 @@ import wiki.ecohub.reforges.core.event.BukkitEventDispatcher
 import wiki.ecohub.reforges.core.persistence.ReforgeKeys
 import wiki.ecohub.reforges.core.registry.CategoryOptions
 import wiki.ecohub.reforges.core.registry.ConfigDrivenRegistry
-import wiki.ecohub.reforges.libreforge.LibreforgeRegistrations
+import wiki.ecohub.reforges.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.reforges.reforges.integration.ReforgeArgParser
 import wiki.ecohub.reforges.reforges.integration.ReforgeDisplaySettings
 import wiki.ecohub.reforges.reforges.integration.ReforgeFinder
@@ -30,15 +39,6 @@ import wiki.ecohub.reforges.reforging.ui.ReforgeMenu
 import wiki.ecohub.reforges.targets.integration.TargetLoader
 import wiki.ecohub.reforges.targets.integration.TargetYml
 import wiki.ecohub.reforges.targets.service.TargetService
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.LegacyLocation
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.game.block.guard.preventPlacing
-import wiki.ecohub.game.item.Items
-import wiki.ecohub.modules.recipe.crafting.Recipes
-import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerHolderProvider
 import wiki.ecohub.ui.display.DisplayModule
 
@@ -71,7 +71,7 @@ class ReforgesPlugin : EcoPlugin() {
     override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(reforgeRegistry)
 
     override fun handleEnable() {
-        LibreforgeRegistrations(reforges, itemStore, reforging).register()
+        EffectsSystemRegistrations(reforges, itemStore, reforging).register()
 
         Items.registerArgParser(ReforgeArgParser(reforges, itemStore))
         Items.registerTag(ReforgedTag(this, itemStore))

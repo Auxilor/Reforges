@@ -1,9 +1,9 @@
-package wiki.ecohub.reforges.libreforge
+package wiki.ecohub.reforges.effectssystem
 
-import wiki.ecohub.reforges.api.event.ReforgeApplyEvent
-import wiki.ecohub.reforges.reforging.model.roundTo
 import org.bukkit.event.EventHandler
 import wiki.ecohub.game.entity.toDispatcher
+import wiki.ecohub.reforges.api.event.ReforgeApplyEvent
+import wiki.ecohub.reforges.reforging.model.roundTo
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

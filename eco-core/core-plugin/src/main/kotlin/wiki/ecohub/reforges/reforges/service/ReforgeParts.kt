@@ -40,7 +40,7 @@ class ReforgeEffects(
     val onReforge: Chain?
 )
 
-/** One reforge as a libreforge holder. */
+/** One reforge as a holder. */
 class ReforgeHolder(
     val reforge: Reforge,
     effects: ReforgeEffects
