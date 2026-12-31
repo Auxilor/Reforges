@@ -1,5 +1,6 @@
 package wiki.ecohub.reforges.reforges.integration
 
+import wiki.ecohub.game.lookup.LookupArg
 import wiki.ecohub.reforges.reforges.service.ReforgeItemStore
 import wiki.ecohub.reforges.reforges.service.ReforgeService
 import org.bukkit.inventory.ItemStack
@@ -9,6 +10,11 @@ import wiki.ecohub.game.item.lookup.LookupArgParser
 import java.util.function.Predicate
 
 /** The `reforge:<id>` item lookup argument. */
+@LookupArg(
+    usage = "reforge:<id>",
+    description = "Adds a reforge.",
+    example = "diamond_sword reforge:sharp"
+)
 class ReforgeArgParser(
     private val reforges: ReforgeService,
     private val itemStore: ReforgeItemStore

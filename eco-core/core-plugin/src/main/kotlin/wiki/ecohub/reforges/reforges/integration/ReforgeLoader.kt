@@ -1,5 +1,6 @@
 package wiki.ecohub.reforges.reforges.integration
 
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.reforges.core.error.LoadContext
 import wiki.ecohub.reforges.core.persistence.ReforgeKeys
 import wiki.ecohub.reforges.core.registry.ConfigLoader
@@ -61,6 +62,7 @@ class ReforgeLoader(
         val item = stoneItem(id, name, config, displayName.takeIf { enabled })
 
         if (enabled) {
+            @LookupKey("reforges:stone_<id>")
             CustomItem(ReforgeKeys.stoneItem(id), { itemStore().stoneOf(it)?.id == id }, item).register()
 
             if (config.getBool("stone.craftable")) {
