@@ -143,7 +143,7 @@ gui:
     category: PLAYERS
 
 reforge:
-  # See here: https://hub.auxilor.io/wiki/eco/the-price-lookup-system
+  # See here: https://ecohub.wiki/wiki/eco/the-price-lookup-system
   price:
     value: 7500
     type: coins

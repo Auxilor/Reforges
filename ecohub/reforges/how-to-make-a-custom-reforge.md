@@ -19,7 +19,7 @@ A **reforge** is a modifier players apply to an item from the reforge menu to bo
 
 ## Naming and IDs
 
-The file name without `.yml` is the reforge ID. That ID is what you pass to commands and to the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system):
+The file name without `.yml` is the reforge ID. That ID is what you pass to commands and to the [Item Lookup System](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system):
 
 - `reforges:stone_<id>` is the reforge's stone, when `stone.enabled` is true.
 - Add `reforge:<id>` to any item lookup to give the item with that reforge already applied, e.g. `diamond_sword reforge:dynamic`.
@@ -82,7 +82,7 @@ stone:
     - air
   price: # Optional. Overrides the default reforge price from config.yml.
     value: 100000
-    type: coins # See https://hub.auxilor.io/wiki/eco/the-price-lookup-system
+    type: coins # See https://ecohub.wiki/wiki/eco/the-price-lookup-system
     display: "&6$%value%"
   cost-exponent: 1 # Optional. Price scales as price * (exponent ^ times this item has been reforged), defaults to 1 (no scaling).
 
@@ -109,7 +109,7 @@ description: # Lore lines added to a reforged item.
 ```
 
 :::tip
-Lore supports MiniMessage, including sprites such as `<sprite:items:item/diamond>` on 1.21.9 and newer. See [Text Formatting](https://hub.auxilor.io/wiki/eco/text-formatting).
+Lore supports MiniMessage, including sprites such as `<sprite:items:item/diamond>` on 1.21.9 and newer. See [Text Formatting](https://ecohub.wiki/wiki/eco/text-formatting).
 :::
 
 ### Targets
@@ -171,13 +171,13 @@ stone:
     - air
   price: # Optional. Overrides the default reforge price from config.yml.
     value: 100000
-    type: coins # See https://hub.auxilor.io/wiki/eco/the-price-lookup-system
+    type: coins # See https://ecohub.wiki/wiki/eco/the-price-lookup-system
     display: "&6$%value%"
   cost-exponent: 1 # Optional. Price scales as price * (exponent ^ times this item has been reforged), defaults to 1 (no scaling).
 ```
 
 :::tip
-We support both shaped and shapeless recipes. See [Recipes](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system/recipes) for how to configure them.
+We support both shaped and shapeless recipes. See [Recipes](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system/recipes) for how to configure them.
 :::
 
 An old `stone.price` set to a plain number still works, and is charged in coins.
@@ -200,8 +200,8 @@ on-reforge-effects: [] # Effects run once, when the reforge is applied.
 :::danger Effects are their own system
 Effects, conditions, and triggers are a shared system documented separately, not unique to Reforges.
 
-- To configure a single effect, see [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
-- To string effects under one trigger, see [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain).
+- To configure a single effect, see [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect).
+- To string effects under one trigger, see [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain).
 :::
 
 ## Internal placeholders
@@ -221,4 +221,4 @@ Effects, conditions, and triggers are a shared system documented separately, not
 ## Where to go next
 
 - **Defaults:** browse the [shipped configs](https://github.com/Auxilor/Reforges/tree/master/eco-core/core-plugin/src/main/resources/reforges) for working examples.
-- **Effects reference:** learn the effect system in [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
+- **Effects reference:** learn the effect system in [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect).
