@@ -27,7 +27,7 @@ stone:
     - ecoitems:blank_reforge_stone ? air
     - air
     - iron_block
-    - daylight_sensor
+    - daylight_detector
     - iron_block
     - air
     - phantom_membrane
