@@ -1,0 +1,79 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&3&lReforges&r &8» &r"
+  no-permission: "&c你没有权限这样做！"
+  not-player: "&c该命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "已在 %time%ms 内重载！已加载 %count% 个重铸。"
+
+  applied-reforge: "已应用 %reforge%&r 重铸！"
+  needs-player: "&c你必须指定一名玩家"
+  invalid-player: "&c无效的玩家！"
+  needs-stone: "&c你必须指定一块重铸石"
+  invalid-stone: "&c无效的重铸！"
+  give-success: "已将 &a%reforge%&r 重铸石给予 &a%recipient%"
+  invalid-reforge: "&c无效的重铸！"
+  needs-reforge: "&c你必须指定一个重铸"
+  no-item-in-hand: "&c你必须手持一件物品！"
+  reforge-cannot-be-applied: "&c%reforge%&r&c 无法应用到该物品！"
+  reforge-application-cancelled: "&c无法应用该重铸！"
+  no-reforge-available: "&c没有可应用到此物品的重铸！"
+
+menu:
+  title: "重铸物品"
+  close: "&c关闭"
+
+configs:
+  config:
+    gui:
+      allow:
+        name: "&a重铸物品"
+        lore:
+          - "&7重铸左侧的物品，"
+          - "&7赋予它一个随机修饰，"
+          - "&7提升它的属性。"
+          - ""
+          - "&7价格："
+          - "%price%"
+          - ""
+          - "&e点击重铸！"
+      allow-stone:
+        name: "&a重铸物品"
+        lore:
+          - "&7使用重铸石重铸左侧的物品，"
+          - "&7为它赋予"
+          - "&7%stone%&7 重铸，"
+          - "&7提升它的属性。"
+          - ""
+          - "&7价格："
+          - "%price%"
+          - ""
+          - "&e点击重铸！"
+      no-item:
+        name: "&e重铸物品"
+        lore:
+          - "&7将物品放在左侧"
+          - "&7即可重铸！重铸会为物品"
+          - "&7添加一个随机修饰，"
+          - "&7提升它的属性"
+      invalid-item:
+        name: "&c错误！"
+        lore:
+          - "&7你不能重铸这个物品！"
+    reforge:
+      reforgable-suffix:
+        - ""
+        - "&8此物品可以重铸！"

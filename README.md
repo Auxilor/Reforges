@@ -1,38 +1,94 @@
-<h1 align="center">
-  <br>
-  <img src="https://i.imgur.com/wMgkc0e.png" alt="Reforges logo" width="256">
-  <br>
-</h1>
+<div align="center">
 
-<h4 align="center">Source code for Reforges, a premium spigot plugin.</h4>
+# Reforges
 
-<p align="center">
-    <a href="https://polymart.org/resource/1-16-1-17-reforges.1330">
-        <img alt="spigot" src="https://img.shields.io/badge/polymart-reforges-green?style=for-the-badge"/>
-    </a>
-    <a href="https://bstats.org/plugin/bukkit/Reforges" alt="bstats servers">
-        <img src="https://img.shields.io/bstats/servers/12412?color=green&style=for-the-badge"/>
-    </a>
-    <a href="https://bstats.org/plugin/bukkit/Reforges" alt="bstats players">
-        <img src="https://img.shields.io/bstats/players/12412?color=green&style=for-the-badge"/>
-    </a>
-    <a href="https://discord.gg/ZcwpSsE/" alt="Discord">
-        <img src="https://img.shields.io/discord/452518336627081236?label=discord&style=for-the-badge&color=green"/>
-    </a>
-</p>
+**Item modifiers that players roll from a reforge menu.**
 
-[![Thread](https://i.imgur.com/6VsGiyx.png)](https://reforges.willfp.com)
+[![Version](https://img.shields.io/github/v/tag/Auxilor/Reforges?sort=semver&style=for-the-badge&label=version&color=2ea44f)](https://ecohub.wiki/resources/reforges)
+[![Build](https://img.shields.io/github/actions/workflow/status/Auxilor/Reforges/build.yml?branch=master&style=for-the-badge&label=build)](https://github.com/Auxilor/Reforges/actions/workflows/build.yml)
+[![Servers](https://img.shields.io/bstats/servers/12412?style=for-the-badge&color=informational)](https://bstats.org/plugin/bukkit/Reforges/12412)
+[![Players](https://img.shields.io/bstats/players/12412?style=for-the-badge&color=informational)](https://bstats.org/plugin/bukkit/Reforges/12412)
+[![Discord](https://img.shields.io/discord/452518336627081236?style=for-the-badge&label=discord&color=5865F2)](https://discord.gg/ZcwpSsE)
+
+![Minecraft 1.21+](https://img.shields.io/badge/Minecraft-1.21+-62B47A?style=flat-square)
+![Spigot, Paper and Folia](https://img.shields.io/badge/Spigot%20%7C%20Paper%20%7C%20Folia-supported-F7CF0D?style=flat-square)
+[![License](https://img.shields.io/badge/license-GPLv3-lightgrey?style=flat-square)](LICENSE.md)
+
+[Buy](#buy) · [Documentation](https://ecohub.wiki/wiki/reforges) · [Features](#features) · [Build](#build) · [Discord](https://ecohub.wiki/discord) · [Donate](https://ecohub.wiki/donate)
+
+</div>
+
+---
+
+## Features
+
+- **Any effect.** Each reforge is one YAML file built on the eco effects system.
+- **Reforge stones.** Keep the strongest reforges behind craftable stones.
+- **Prices your way.** Set what a reforge costs and how the cost grows.
+- **Stat integrations.** Raise stats from EcoSkills, AuraSkills or UltimateSkills.
+- **Talismans support.** Reforge talismans as well as tools, weapons and armor.
+
+## Buy
+
+| | |
+| --- | --- |
+| **Reforges** | [EcoHub](https://ecohub.wiki/resources/reforges), [SpigotMC](https://www.spigotmc.org/resources/95273/), [BuiltByBit](https://builtbybit.com/resources/23941/) or [VoxelShop](https://polymart.org/resource/1330) |
+| **Requires** | [eco](https://ecohub.wiki/resources/eco) 2027.01 or newer |
+| **Minecraft** | 1.21 or newer |
+| **Server** | Paper (recommended), Spigot or Folia |
+
+Put Reforges and eco in `plugins/` and restart.
+
+> [!IMPORTANT]
+> **Coming from a version before 2027.01?** Back up your server and database, then update eco and all of your eco plugins
+> together. Old and new versions do not work with each other. The [eco README](https://github.com/Auxilor/eco#download) has the
+> details.
+
+## Documentation
+
+The [wiki](https://ecohub.wiki/wiki/reforges) covers everything. Good places to start:
+
+- [The Gameplay](ecohub/reforges/the-gameplay.md)
+- [How to Make a Reforge](ecohub/reforges/how-to-make-a-custom-reforge.md)
+- [Commands and Permissions](ecohub/reforges/commands-and-permissions.md)
+- [Plugin Config](ecohub/reforges/plugin-config.md)
+
+## Build
+
+You need Java 25 or newer to run Gradle.
+
+```bash
+git clone https://github.com/Auxilor/Reforges
+cd Reforges
+./gradlew build
+```
+
+### API
+
+`build.gradle.kts`
+
+```kotlin
+repositories {
+    maven("https://ecohub.wiki/maven/api/")
+}
+
+dependencies {
+    compileOnly("wiki.ecohub:Reforges:2027.01")
+}
+```
+
+Questions are welcome in the [Discord](https://ecohub.wiki/discord).
 
 ## License
-*Click here to read [the entire license](https://github.com/Auxilor/Reforges/blob/master/LICENSE.md).*
 
-<h1 align="center">
-  <br>
-    <a href="http://gamersupps.gg/discount/Auxilor?afmc=Auxilor" target="_blank">
-      <img src="https://i.imgur.com/uFDpBAC.png" alt="supps banner">
-    </a>
-    <a href="https://dedimc.promo/Auxilor" target="_blank">
-      <img src="https://i.imgur.com/zdDLhFA.png" alt="dedimc banner">
-    </a>
-  <br>
-</h1>
+Reforges is licensed under the [GNU GPLv3](LICENSE.md).
+
+---
+
+<div align="center">
+
+### Our hosting partner
+
+<a href="https://bearded.wtf/eco"><img src="https://ecohub.wiki/api/public/media/beardedhost-wide" alt="BeardedHost"></a>
+
+</div>

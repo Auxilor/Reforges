@@ -1,10 +1,4 @@
 {
   "version": 1,
-  "findings": [
-    {
-      "code": "U003",
-      "path": "eco-core/core-plugin/src/main/kotlin/com/willfp/reforges/api/event/ReforgeApplyEvent.kt",
-      "message": "Unused property `usedStone`"
-    }
-  ]
+  "findings": []
 }

@@ -15,9 +15,10 @@ sidebar_position: 4
 discover-recipes: true # If reforge stone recipes show in the recipe book once unlocked.
 no-offhand: false # If true, reforges never apply to the offhand slot. Needs a restart, not a reload.
 
-# Price multipliers by permission. A player's price is multiplied by the
-# highest-priority multiplier they have permission for, so a player with both
-# the vip and mvp nodes below gets the mvp one, as it has the higher priority.
+# If a reward allows permission multipliers, the weights
+# will be multiplied by highest-priority multiplier that a player
+# has permission for - i.e. if a player has both vip and mvp permissions,
+# than they'll have the mvp one applied as it has a higher priority.
 price-multipliers:
   - permission: reforges.mutliplier.vip
     multiplier: 0.8 # 20% off.
@@ -27,12 +28,18 @@ price-multipliers:
     priority: 2
 
 gui:
-  rows: 6 # Number of rows in the menu, 1 to 6.
 
   mask:
-    # The mask fills the menu background. List the materials, then draw a
-    # pattern referencing them: each line is one row and must be 9 long.
-    # 0 is empty, 1 is the first material, 2 the second, and so on up to 9.
+    # The way the mask works is by having a list of materials
+    # And then a pattern to use those materials.
+
+    # The pattern is the rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
+    # A zero represents nothing
+    # A 1 represents the first material
+    # A 2 represents the second material
+    # And so on, you can add up to 9.
+
     materials:
       - black_stained_glass_pane
       - magenta_stained_glass_pane
@@ -43,11 +50,12 @@ gui:
       - "010111010"
       - "011111110"
       - "011101110"
-
   show-allowed:
     allow-material: lime_stained_glass_pane # Shown in a marked slot when the item can be reforged.
     deny-material: red_stained_glass_pane # Shown in a marked slot when it cannot.
-    # 1 marks a show-allowed slot, 0 leaves the slot to the mask above.
+
+    # 1 is a show-allowed slot,
+    # 0 is not.
     pattern:
       - "100000001"
       - "100000001"
@@ -70,14 +78,14 @@ gui:
     column: 3
 
   close: # The button that closes the menu.
-    material: barrier
+    item: barrier
     location:
       row: 6
       column: 5
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   allow: # The activator item when an item is ready to reforge.
-    material: anvil
+    item: anvil
     name: "&aReforge Item"
     lore:
       - '&7Reforges the item on the left, giving'
@@ -90,7 +98,7 @@ gui:
       - '&eClick to reforge!'
 
   allow-stone: # The activator item when a reforge stone is loaded.
-    material: anvil
+    item: anvil
     name: "&aReforge Item"
     lore:
       - '&7Reforges the item on the left with'
@@ -104,7 +112,7 @@ gui:
       - '&eClick to reforge!'
 
   no-item: # The activator item when the item slot is empty.
-    material: anvil
+    item: anvil
     name: "&eReforge Item"
     lore:
       - '&7Place an item on the left to'
@@ -113,7 +121,7 @@ gui:
       - '&7grants stat boosts'
 
   invalid-item: # The activator item when the placed item cannot be reforged.
-    material: barrier
+    item: barrier
     name: "&cError!"
     lore:
       - '&7You cannot reforge this item!'

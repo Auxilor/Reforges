@@ -1,0 +1,79 @@
+# French text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&3&lReforges&r &8» &r"
+  no-permission: "&cTu n'as pas la permission de faire ça !"
+  not-player: "&cCette commande doit être exécutée par un joueur"
+  invalid-command: "&cSous-commande inconnue !"
+  reloaded: "Rechargé en %time%ms ! %count% reforges chargées."
+
+  applied-reforge: "Reforge %reforge%&r appliquée !"
+  needs-player: "&cTu dois indiquer un joueur"
+  invalid-player: "&cJoueur invalide !"
+  needs-stone: "&cTu dois indiquer une pierre de reforge"
+  invalid-stone: "&cReforge invalide !"
+  give-success: "Pierre de reforge &a%reforge%&r donnée à &a%recipient%"
+  invalid-reforge: "&cReforge invalide !"
+  needs-reforge: "&cTu dois indiquer une reforge"
+  no-item-in-hand: "&cTu dois tenir un objet !"
+  reforge-cannot-be-applied: "&c%reforge%&r&c ne peut pas être appliquée à cet objet !"
+  reforge-application-cancelled: "&cLa reforge n'a pas pu être appliquée !"
+  no-reforge-available: "&cAucune reforge ne peut être appliquée à cet objet !"
+
+menu:
+  title: "Reforger l'objet"
+  close: "&cFermer"
+
+configs:
+  config:
+    gui:
+      allow:
+        name: "&aReforger l'objet"
+        lore:
+          - "&7Reforge l'objet à gauche et lui"
+          - "&7donne un modificateur aléatoire"
+          - "&7qui améliore ses statistiques."
+          - ""
+          - "&7Prix :"
+          - "%price%"
+          - ""
+          - "&eClique pour reforger !"
+      allow-stone:
+        name: "&aReforger l'objet"
+        lore:
+          - "&7Reforge l'objet à gauche avec"
+          - "&7une pierre de reforge et lui donne"
+          - "&7la reforge %stone%&7 pour"
+          - "&7améliorer ses statistiques."
+          - ""
+          - "&7Prix :"
+          - "%price%"
+          - ""
+          - "&eClique pour reforger !"
+      no-item:
+        name: "&eReforger l'objet"
+        lore:
+          - "&7Place un objet à gauche pour"
+          - "&7le reforger ! Reforger un objet lui"
+          - "&7ajoute un modificateur aléatoire"
+          - "&7qui améliore ses statistiques"
+      invalid-item:
+        name: "&cErreur !"
+        lore:
+          - "&7Tu ne peux pas reforger cet objet !"
+    reforge:
+      reforgable-suffix:
+        - ""
+        - "&8Cet objet peut être reforgé !"
