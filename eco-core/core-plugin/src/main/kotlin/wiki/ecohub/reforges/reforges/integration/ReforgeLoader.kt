@@ -66,14 +66,7 @@ class ReforgeLoader(
             CustomItem(ReforgeKeys.stoneItem(id), { itemStore().stoneOf(it)?.id == id }, item).register()
 
             if (config.getBool("stone.craftable")) {
-                Recipes.createAndRegisterRecipe(
-                    plugin,
-                    "stone_$id",
-                    item,
-                    config.getStrings("stone.recipe"),
-                    config.getStringOrNull("stone.recipe-permission"),
-                    config.getBool("stone.shapeless")
-                )
+                registerRecipeAfterLoad(id, config, item)
             }
         }
 
@@ -87,6 +80,19 @@ class ReforgeLoader(
                 costExponent = config.getDoubleOrNull("stone.cost-exponent") ?: 1.0
             )
         )
+    }
+
+    private fun registerRecipeAfterLoad(id: String, config: Config, item: ItemStack) {
+        plugin.scheduler.global().run {
+            Recipes.createAndRegisterRecipe(
+                plugin,
+                "stone_$id",
+                item,
+                config.getStrings("stone.recipe"),
+                config.getStringOrNull("stone.recipe-permission"),
+                config.getBool("stone.shapeless")
+            )
+        }
     }
 
     @Suppress("DEPRECATION")
